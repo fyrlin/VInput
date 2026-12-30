@@ -1,0 +1,319 @@
+<!doctype html>
+<!-- Copyright (C) 2026 fyrlin
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self' file:; img-src 'self' file:; style-src 'self' file: 'unsafe-inline'">
+  <script src="context-status.js"></script>
+  <script src="transport.js"></script>
+  <link rel="stylesheet" href="settings.css">
+  <title>VInput · Replay studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <svg class="logo" viewBox="0 0 42 36" aria-hidden="true">
+        <path d="M7 25l12 7q2 1 4 0l12-7M8 20l11 6q2 1 4 0l11-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M3 13Q1 12 3 10L19 2Q21 1 23 2L39 10Q41 12 39 13L23 22Q21 23 19 22Z" fill="currentColor"/>
+        <path d="M12 12l8-5 3 1-4 3 9-1 3 2-9 1 1 4-4-1v-3l-4 1Z" fill="#1b2a41"/>
+      </svg>
+      <strong>VInput</strong><h1>Replay studio</h1>
+      <div class="end"></div>
+      <button id="settingsToggle">Settings</button>
+      <button id="sample" hidden>Load demo</button>
+      <input id="file" type="file" hidden>
+      <button id="load">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/></svg>
+        Open JSONL
+      </button>
+    </div>
+  </header>
+  <section class="wrap" id="live" aria-label="Live input" hidden>
+    <div class="bar">
+      <strong id="connection" role="status">Connecting…</strong>
+      <span id="liveSource" hidden></span>
+      <span id="liveContext"></span>
+      <span id="liveMode" hidden></span>
+      <span id="liveInput"></span>
+      <span class="end"></span>
+      <span id="liveFocus"></span>
+    </div>
+    <div id="liveContextNote" role="status" hidden></div>
+    <div id="liveDevices" hidden></div>
+  </section>
+  <main class="wrap" id="replay">
+    <noscript>Enable JavaScript to view local recordings.</noscript>
+    <p id="error" role="alert" hidden></p>
+    <section id="simulationBar" hidden aria-label="Simulated prompts">
+      <div class="scenePick">
+        <label>Preview<select id="simulation"><option value="">Recording</option></select></label>
+        <span id="previewType">Simulated demo</span>
+      </div>
+      <div id="testControls" hidden>
+        <label>Simulated state<select id="testOrigin">
+          <option value="observed">Observed</option>
+          <option value="assumed">Assumed</option>
+          <option value="unknown">Unknown</option>
+        </select></label>
+        <label>Action<select id="testAction"></select></label>
+        <label>Gesture<select id="testGesture"></select></label>
+        <label>Hold first<select id="testModifier"><option value="">None</option></select></label>
+        <label>Key<select id="testKey"><option value="">Unbound</option></select></label>
+        <button id="testReset">Reset preview</button>
+        <p>Changes apply only to these simulated previews. Move the pointer in the scene to try the cursor or wheel.</p>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="player" aria-label="Replay preview">
+        <div class="scene">
+          <canvas width="1600" height="900" id="coast" aria-hidden="true"></canvas>
+          <div id="mapView" hidden aria-label="Map preview">
+            <svg viewBox="0 0 960 540" role="img" aria-label="Illustrative map of a coastal town" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="blocks" patternUnits="userSpaceOnUse" width="93" height="66" patternTransform="rotate(-17)">
+                  <rect width="93" height="66" fill="#373748"/>
+                  <path d="M0 0H93V66H0Z M38 0V66 M38 31H93" fill="none" stroke="#616176" stroke-width="3"/>
+                </pattern>
+              </defs>
+              <rect width="960" height="540" fill="#193949"/>
+              <path d="M0 0H550L580 90 531 145 510 206 584 256 572 289 602 315 580 380 688 540H0Z
+                M688 0H778L705 120 680 230 772 375 852 540H778L641 305 611 218 632 99Z" fill="url(#blocks)" stroke="#598689" stroke-width="6"/>
+              <path fill="#315754" d="M86 236L147 222 180 287 105 316Z M320 0L350 85 264 117 228 0Z M484 397L571 368 604 440 521 468Z"/>
+              <g fill="none" stroke="#908d99" stroke-width="9">
+                <path d="M-15 357L550 184 657 165 733 0 M-5 460L274 381 295 310 620 216 798 537 M392 -15L423 103 377 186 495 550"/>
+                <path d="M-20 142L276 193 435 504" stroke-width="5"/>
+              </g>
+              <path d="M145 305L301 255 380 231 417 277 511 248 641 211 704 311" fill="none" stroke="#ffd19e" stroke-width="6" stroke-linejoin="round"/>
+              <g fill="#ffc19e" stroke="#402635" stroke-width="4">
+                <circle cx="145" cy="305" r="8"/><circle cx="704" cy="311" r="8"/>
+              </g>
+              <g fill="#f3f5ff" font-family="system-ui" font-size="17" font-weight="600" letter-spacing="3">
+                <text x="167" y="146">OLD TOWN</text><text x="740" y="275">ISLAND</text>
+              </g>
+            </svg>
+          </div>
+          <div id="sceneView" hidden></div>
+          <div class="hud">
+            <span class="badge"><i></i><span id="context"></span></span>
+            <span class="badge">
+              <svg id="keyboard" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15h8"/>
+              </svg>
+              <svg id="pad" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 6h10q4 0 5 10 0 6-5 0H7q-5 6-5 0Q3 6 7 6ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/>
+              </svg>
+              <span id="device"></span>
+            </span>
+          </div>
+          <div id="meter" hidden>
+            <strong id="meterTitle">Pressure</strong>
+            <div class="level"><span id="leftName"></span><span class="rail"><i id="leftFill"></i></span><b id="leftValue"></b></div>
+            <div class="level" id="rightLevel"><span>R2</span><span class="rail"><i id="rightFill"></i></span><b id="rightValue"></b></div>
+          </div>
+          <div id="wheel"></div>
+          <div id="feedback" hidden></div>
+          <div id="prompts"></div>
+          <img id="cursor" alt="Menu cursor" src="../../assets/KeyGlyph/cursor/pointer.png" hidden>
+        </div>
+        <div id="telemetry" hidden>
+          <span id="layers"></span><span id="movement"></span><span id="steering"></span>
+        </div>
+        <div class="transport">
+          <div class="track">
+            <input id="seek" type="range" min="0" max="240" value="0" aria-label="Replay position">
+          </div>
+          <div class="bar">
+            <button id="play" aria-label="Play" title="Play or pause (Space)">
+              <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>
+              <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <button id="prev" aria-label="Previous frame" title="Previous frame (,)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14 0L9 12l10-7Z"/></svg>
+            </button>
+            <button id="next" aria-label="Next frame" title="Next frame (.)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 19l10-7L5 5Z"/></svg>
+            </button>
+            <span class="clock"><b id="time"></b> / <span id="duration"></span></span>
+            <div class="end"></div>
+            <button id="rate" title="Change playback speed" aria-label="Playback speed">1×</button>
+            <button id="expand" title="Toggle large preview" aria-label="Large preview" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="Keyboard and mouse bindings">
+        <div class="bar summary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9m4 0h5M3 12h3m4 0h11M3 18h13m4 0h1"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <h2>Bindings</h2><span id="count"></span>
+          <div class="end"></div><span id="held"></span>
+        </div>
+        <div id="warnings" tabindex="0" role="status" hidden></div>
+        <div id="bindings" tabindex="0" aria-label="Scroll bindings"></div>
+      </aside>
+    </div>
+    <section class="chapters" aria-label="Recording">
+      <div class="bar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3m2-5v10m4-14v18m4-14v10m4-7v4m2-2h1"/></svg>
+        <h2 id="filename"></h2><div class="end"></div>
+        <span id="frame"></span>
+      </div>
+      <nav id="chapters" aria-label="Jump to a scene"></nav>
+    </section>
+  </main>
+  <main class="wrap" id="settings" hidden>
+    <div class="bar settingsTitle">
+      <h2>Input settings</h2><span class="demoBadge" id="demoBadge">Offline preview</span>
+      <div class="end"></div>
+      <span id="state"></span>
+      <button id="reload">Reload</button>
+    </div>
+    <div class="bar settingsIntro">
+      <p class="note" id="note">Recorded settings are read-only. Select a binding to test local input.</p>
+      <label id="examples">Example
+        <select id="example">
+          <option value="read">Standard layout</option>
+          <option value="compact">Compact layout</option>
+          <option value="unsaved">Unsaved sensitivity</option>
+          <option value="conflict">Shared key</option>
+          <option value="invalid">Invalid sensitivity</option>
+        </select>
+      </label>
+    </div>
+    <section id="keyboardLayout" aria-labelledby="layoutTitle" hidden>
+      <div class="layoutCopy">
+        <h2 id="layoutTitle">Keyboard layout</h2>
+        <p id="layoutHint"></p>
+      </div>
+      <div id="layoutChoices" role="group" aria-labelledby="layoutTitle"></div>
+    </section>
+    <div class="settingsLayout" id="editorLayout">
+      <div class="pages" aria-label="Settings pages">
+        <button id="mousePage" aria-pressed="true">Mouse</button>
+        <button id="stick_aimPage" aria-pressed="false" hidden>Mouse as camera stick</button>
+        <button id="devicePage" aria-pressed="false">Device switching</button>
+        <button id="gesturesPage" aria-pressed="false">Gestures</button>
+        <button id="analogPage" aria-pressed="false">Analog controls</button>
+        <button id="bindingsPage" aria-pressed="false">Key bindings</button>
+        <button id="layersPage" aria-pressed="false">Layers</button>
+      </div>
+      <section id="editor">
+        <div class="bar">
+          <h2 id="editorTitle">Mouse</h2>
+          <div class="end"></div>
+          <select id="profile" aria-label="Binding context" hidden></select>
+        </div>
+        <div id="scopeInfo" hidden>
+          <p id="scopeHint"></p>
+          <div id="resetOptions">
+            <button id="resetScope">Reset page</button>
+            <button id="resetAll">Reset all keys</button>
+          </div>
+        </div>
+        <div id="stickTools" hidden>
+          <p class="stickSetup">Use Free Aim and right stick deadzone 0. Set camera sensitivity and acceleration sliders to maximum.
+            The measured curve on 01.002.001 is set 1. Its name in the game is unverified. Menu order alone cannot identify it.
+            Compare Standard and Linear on the baseline profile, both looking around and aiming. Then try +20% if you want more turn for the same sweep.</p>
+          <p>Use <b>Mouse</b> for sensitivity. Fastest turn values here describe the game’s speed limit.
+            Smoothing is shared with the Mouse page.</p>
+          <section class="stickPanel">
+            <div>
+              <h3>Smoothing</h3>
+              <p>Match the rate at which the game reads the stick. Each preset changes only the averaging time.
+                Shorter settings use one report interval, normally 8 ms. This minimum rises to at most 20 ms if reports slow down.</p>
+              <div id="framePresets" role="group" aria-label="Smoothing time">
+                <button id="fps30" data-ms="33.4">30 FPS<small>33.4 ms</small></button>
+                <button id="fps40" data-ms="25">40 FPS<small>25 ms</small></button>
+                <button id="fps60" data-ms="16.7">60 FPS<small>16.7 ms</small></button>
+              </div>
+            </div>
+            <figure>
+              <figcaption>Turn speed by stick position</figcaption>
+              <svg viewBox="0 0 300 116" aria-labelledby="graphLabel" role="img">
+                <title id="graphLabel">Estimated horizontal speed from center to full stick</title>
+                <path class="grid" d="M37 9H292V92H37Z M37 50.5H292 M164.5 9V92"/>
+                <g fill="currentColor" font-size="11">
+                  <text x="0" y="13">100%</text><text x="12" y="95">0%</text>
+                  <text x="37" y="110">Center</text><text x="292" y="110" text-anchor="end">Full stick</text>
+                </g>
+                <path id="lookLine"/><path id="aimLine" stroke-dasharray="5 4"/>
+              </svg>
+              <div id="curveLegend"><span>On foot</span><span>Aiming</span></div>
+              <p id="curveNote"></p>
+            </figure>
+          </section>
+          <details id="calibration">
+            <summary>Calibrate horizontal turn speed</summary>
+            <p>Keep the same game settings throughout the test. Match smoothing to the game’s frame rate above.</p>
+            <p><strong>Full stick test.</strong> Stand still facing a landmark. With the controller alone, hold the right stick
+              fully sideways. With the mouse, use a steady horizontal sweep and check that the play monitor stays at Full.
+              Discard a run if it drops below full speed.</p>
+            <p>After the turn settles, time three complete turns past the landmark. Enter the turns you saw and elapsed seconds.
+              The monitor shows requested angles only. Repeat while aiming, then use the draft and save.</p>
+            <div class="turns">
+              <label>View<select id="turnView">
+                <option value="turn_speed">On foot</option><option value="aim_turn_speed">Aiming</option>
+              </select></label>
+              <label>Full turns<input id="turnCount" type="number" min="1" step="1" placeholder="3"></label>
+              <label>Seconds<input id="turnSeconds" type="number" min="0" step="any" placeholder="5"></label>
+              <button id="useTurn" disabled>Use in draft</button>
+            </div>
+            <output id="turnResult" for="turnView turnCount turnSeconds"></output>
+          </details>
+        </div>
+        <div id="rows"></div>
+      </section>
+    </div>
+    <div class="settingsFooter" id="editorFooter">
+      <div id="issues" aria-live="polite"></div>
+      <div class="bar">
+        <span id="status" role="status"></span>
+        <div class="end"></div>
+        <button id="restore">Restore saved</button>
+        <button id="discard">Discard edits</button>
+        <button id="apply">Apply</button>
+        <button id="save">Save</button>
+      </div>
+    </div>
+    <div id="capture" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="captureTitle">
+        <h2 id="captureTitle"></h2>
+        <p id="captureHint">Press a key, click in the box or scroll over it. Tab moves to the picker. Esc cancels.</p>
+        <div id="gestureOptions">
+          <div class="gestureFields">
+            <label>Trigger<select id="trigger"></select></label>
+            <label>Hold first<select id="withKey"></select></label>
+          </div>
+          <p id="triggerHint"></p>
+        </div>
+        <div id="target" tabindex="0">Waiting for input</div>
+        <div id="captureError" role="alert"></div>
+        <div class="bar" id="picker">
+          <select id="keyChoice" aria-label="Main key"></select>
+          <button id="choose">Use key</button>
+        </div>
+        <div class="bar">
+          <button id="remote">Capture on service device</button>
+          <button id="remove">Remove key</button>
+          <div class="end"></div>
+          <button id="cancel">Cancel</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="catalog.js"></script>
+  <script src="model.js"></script>
+  <script src="demo.js"></script>
+  <script src="coast.js"></script>
+  <script src="preview.js"></script>
+  <script src="client.js"></script>
+  <script src="examples.js"></script>
+  <script src="scenarios.js"></script>
+  <script src="viewer.js"></script>
+  <script src="stick-aim.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

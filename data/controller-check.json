@@ -1,0 +1,56 @@
+{
+  "Essentials": [
+    {"id":"C1", "contexts":"vehicle", "try":"Park as the driver. Tap L1, then try a hold.", "rows":"draw_weapon inventory", "note":"Vehicle, seat, starting weapon and release effect."},
+    {"id":"F3", "contexts":"gameplay", "try":"Repeat L1 on foot by an item. Try pickup and holster.", "rows":"pick_up inventory holster", "note":"Prompt, item, wheel stick and release effect."},
+    {"id":"S1", "contexts":"gameplay vehicle motorcycle boat bicycle passenger helicopter plane", "try":"With the wheel closed, try next and previous weapon.", "rows":"next_weapon previous_weapon weapon_wheel/*", "note":"Button for each, skipped items or wheel only."},
+    {"id":"C2", "contexts":"vehicle", "try":"Start, steer both ways, brake and use the handbrake.", "rows":"accelerate steer_left steer_right brake handbrake", "note":"Stick, half and full pulls, reverse and combinations."},
+    {"id":"C3", "contexts":"vehicle", "try":"Open radio. Step both ways, then close it.", "rows":"radio_menu radio/next_radio radio/previous_radio", "note":"Opener, stick, station buttons and release."},
+    {"id":"C4", "contexts":"vehicle", "try":"Stop, then try leaving the car.", "rows":"exit_vehicle", "note":"Exit prompt and when you leave the seat."},
+    {"id":"F1", "contexts":"gameplay", "try":"Walk in four directions. Look both ways and up/down.", "rows":"move_forward move_back move_left move_right", "note":"Stick for each, directions and inversion."},
+    {"id":"F2", "contexts":"gameplay", "try":"Aim, fire, reload and take cover separately.", "rows":"aim fire reload take_cover", "note":"Half and full pulls, shared buttons and cues."},
+    {"id":"F4", "contexts":"gameplay", "try":"Use an object, then try entering a car.", "rows":"interact enter_vehicle", "note":"Both prompts. Compare with pickup in F3."},
+    {"id":"F5", "contexts":"gameplay", "try":"Open phone, map and pause separately from play.", "rows":"phone map pause", "note":"Button for each, touchpad press or swipe."},
+    {"id":"P2", "contexts":"menu", "try":"Navigate, select, go back and switch tabs.", "rows":"base/*", "note":"D-pad or stick, repeat and both tab buttons."},
+    {"id":"P3", "contexts":"map", "try":"Pan, zoom both ways, set a waypoint and leave.", "rows":"base/*", "note":"Map stick, drag modifier, zoom and back."},
+    {"id":"P1", "contexts":"phone", "try":"Navigate, select, scroll both ways and close.", "rows":"base/*", "note":"Buttons, repeat and movement with phone up."}
+  ],
+  "Everyday follow-up": [
+    {"id":"F6", "contexts":"gameplay", "try":"Try sprint, slow movement, crouch, jump and rest.", "rows":"sprint precise crouch jump rest", "note":"Direction, repeated taps and movement speed."},
+    {"id":"F7", "contexts":"gameplay", "try":"While aiming, check sights, shoulder and zoom.", "rows":"aiming/*", "note":"Held aim control and each additional button."},
+    {"id":"F8", "contexts":"gameplay", "try":"Try melee. With no gun, distinguish punch from grab.", "rows":"melee no_gun/*", "note":"Weapon state, prompt and control for each action."},
+    {"id":"F9", "contexts":"gameplay", "try":"Try a conversation, ping and quick use.", "rows":"reply_positive reply_negative ping quick_use", "note":"Prompt text, available choices and modifiers."},
+    {"id":"C5", "contexts":"vehicle", "try":"Check aim and fire from the driver's seat.", "rows":"aim fire", "note":"Seat, weapon, trigger depth and any modifiers."},
+    {"id":"C6", "contexts":"vehicle", "try":"With radio closed, can a button change stations directly?", "rows":"next_radio previous_radio", "note":"Next and previous buttons with the radio closed."},
+    {"id":"C7", "contexts":"vehicle", "try":"Try horn, lights, signals, duck, boost and melee where available. Compare Circle with the phone open and closed.", "rows":"horn headlights close_phone consume indicator_left indicator_right duck boost vehicle_melee", "note":"Vehicle, buttons, combinations and unavailable prompts."},
+    {"id":"F10", "contexts":"gameplay", "try":"Can the radio open on foot? Check station selection inside it.", "rows":"radio_menu radio/next_radio radio/previous_radio", "note":"Opener, station buttons, selection stick and close."},
+    {"id":"D1", "contexts":"gameplay vehicle motorcycle boat bicycle passenger helicopter plane", "try":"Check camera switch, look behind, radar, an incoming call and each D-pad direction.", "rows":"change_camera look_behind radar answer_phone pad_up pad_down pad_left pad_right", "note":"Record each direction separately, including any view change or phone prompt."},
+    {"id":"D2", "contexts":"vehicle motorcycle boat bicycle passenger helicopter plane", "try":"Check opening phone, map and pause in this situation.", "rows":"phone map pause", "note":"Seat, opener for each and any control shared with driving."},
+    {"id":"D3", "contexts":"gameplay vehicle motorcycle boat", "try":"Try focus mode. Record buttons pressed together.", "rows":"focus_mode", "note":"Both buttons, order and when the effect ends."},
+    {"id":"D4", "contexts":"vehicle motorcycle boat passenger", "try":"Start a conversation and check both responses while talking.", "rows":"talk talking/*", "note":"Seat, opener, response buttons and release effect."},
+    {"id":"D5", "contexts":"vehicle motorcycle boat", "try":"Check slow control and whether trigger pressure has its own prompt.", "rows":"precise pressure", "note":"Trigger, pressure threshold and any second button."}
+  ],
+  "Other vehicles": [
+    {"id":"V1", "contexts":"motorcycle boat bicycle passenger", "try":"Repeat the L1 tap, hold and release comparison in each role reached. Record each outcome separately.", "rows":"draw_weapon inventory", "note":"Vehicle, seat, starting state and all three outcomes."},
+    {"id":"V2", "contexts":"motorcycle boat bicycle passenger helicopter plane", "try":"Check aiming, firing and exit in this role.", "rows":"aim fire exit_vehicle", "note":"Seat, trigger pressure and exit prompt."},
+    {"id":"V3", "contexts":"motorcycle boat bicycle", "try":"Start, turn both ways and brake.", "rows":"accelerate steer_left steer_right brake", "note":"Stick, directions, trigger depth and reverse."},
+    {"id":"V4", "contexts":"motorcycle boat", "try":"Check horn and lights.", "rows":"horn headlights", "note":"Which buttons work and whether lights cycle."},
+    {"id":"V5", "contexts":"motorcycle", "try":"Check signals, melee and handbrake.", "rows":"indicator_left indicator_right vehicle_melee handbrake", "note":"Buttons, directions and any held modifier."},
+    {"id":"V6", "contexts":"motorcycle bicycle", "try":"Lean both ways.", "rows":"lean_forward lean_back", "note":"Stick or buttons and both directions."},
+    {"id":"V7", "contexts":"boat", "try":"Distinguish a sharp turn from moving sideways.", "rows":"sharp_turn strafe_left strafe_right", "note":"Stick, modifier, direction and visible movement."},
+    {"id":"V8", "contexts":"bicycle", "try":"Try the rear brake, bell, sprint, slow movement, hop and kick.", "rows":"rear_brake bicycle_bell sprint precise bicycle_hop vehicle_melee", "note":"Each button, repeated presses and any shared controls."},
+    {"id":"V9", "contexts":"passenger", "try":"Try seat change, emergency stop and a positive response outside the talking layer.", "rows":"change_seat emergency_stop reply_positive", "note":"Seat before and after, button and prompt."},
+    {"id":"V10", "contexts":"motorcycle boat passenger helicopter plane", "try":"Check station changes with radio closed, then open it and try both directions again.", "rows":"next_radio previous_radio radio_menu radio/next_radio radio/previous_radio", "note":"Seat, opener, station buttons, stick and release effect."},
+    {"id":"V11", "contexts":"helicopter plane", "try":"Check the wheel opener, including L1 tap and hold if present. Note other effects separately.", "rows":"draw_weapon inventory", "note":"Vehicle, opener, stick, confirm and cancel."},
+    {"id":"V12", "contexts":"motorcycle boat bicycle helicopter plane", "try":"Close the open phone. Then press the same button without the phone.", "rows":"close_phone", "note":"Vehicle, button and its other effect."},
+    {"id":"V13", "contexts":"motorcycle", "try":"Eat or drink while riding.", "rows":"consume", "note":"Item, button and starting weapon."}
+  ],
+  "Rare or specialised": [
+    {"id":"S2", "contexts":"gameplay", "try":"Check direct class selection, drop, quick throw and detonation prompts.", "rows":"weapon_unarmed weapon_melee weapon_sidearm weapon_gadget weapon_long weapon_other drop_weapon quick_throw detonate", "note":"Weapon type, highlighted item and exact prompt."},
+    {"id":"S3", "contexts":"gameplay vehicle motorcycle boat passenger helicopter plane", "try":"In radio, check power, episodes and category selection, then navigate categories.", "rows":"radio/radio_power radio/radio_episodes radio/radio_category radio_categories/*", "note":"Opener, category button, navigation and close."},
+    {"id":"S4", "contexts":"vehicle", "try":"If a vehicle has a movable arm, raise and lower it.", "rows":"arm_up arm_down", "note":"Vehicle, both buttons or axis and release effect."},
+    {"id":"S5", "contexts":"helicopter plane", "try":"Check flight axes, targets, flight mode and gear if available.", "rows":"throttle_up throttle_down yaw_left yaw_right roll_left roll_right pitch_up pitch_down target_left target_right flight_mode landing_gear", "note":"Vehicle, axis directions, buttons and trigger depth."},
+    {"id":"S6", "contexts":"parachute", "try":"Check deployment, steering, brakes, detach and other prompts in flight.", "rows":"base/*", "note":"Stage of flight, directions, buttons and trigger depth."},
+    {"id":"S8", "contexts":"parachute", "try":"Open the weapon wheel and the radio with the parachute open.", "rows":"weapon_wheel/* radio/* radio_categories/*", "note":"Whether they open, and which buttons do something then."},
+    {"id":"S7", "contexts":"minigame", "try":"Name the activity. Record controls only for its visible prompts, including cancel and exit.", "rows":"base/*", "note":"For hotwiring, check both left axes, the held right stick and middle-click to center it. Record other activities separately."}
+  ]
+}

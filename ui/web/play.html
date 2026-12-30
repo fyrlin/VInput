@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- Copyright (C) 2026 fyrlin
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VInput</title>
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="play.css">
+  <script defer src="context-status.js"></script>
+  <script defer src="client.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="pad-buttons.js"></script>
+  <script defer src="keys.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <svg viewBox="0 0 42 36" aria-hidden="true">
+        <path d="M7 25l12 7q2 1 4 0l12-7M8 20l11 6q2 1 4 0l11-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M3 13Q1 12 3 10L19 2Q21 1 23 2L39 10Q41 12 39 13L23 22Q21 23 19 22Z" fill="currentColor"/>
+        <path d="M12 12l8-5 3 1-4 3 9-1 3 2-9 1 1 4-4-1v-3l-4 1Z" fill="#1b2a41"/>
+      </svg>
+      <h1>VInput</h1>
+      <span id="sessionSource" hidden></span>
+      <span class="time"><time id="clock">—</time> <span id="clockLabel"></span></span>
+      <span id="connection" role="status">Connecting</span>
+      <button id="stop" disabled>Stop the mod</button>
+    </div>
+    <div class="wrap" id="alerts">
+      <p id="warning" role="alert" hidden></p>
+      <p id="reportWarning" role="alert" hidden></p>
+      <p id="controlWarning" role="alert" hidden></p>
+      <p id="gameWarning" role="alert" hidden></p>
+      <p id="saveWarning" role="alert" hidden></p>
+      <p id="limit" hidden role="alert">Last minute. Stop in a safe place and release all inputs. Press F10 on the PS5 keyboard.</p>
+    </div>
+  </header>
+  <div id="drive">
+    <svg class="scene" viewBox="0 0 1440 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path fill="#5d9aa3" d="M0 0h1440v64h-1440z"/><path fill="#8fb3ad" d="M0 64h1440v42h-1440z"/><path fill="#cdb9a7" d="M0 106h1440v30h-1440z"/><path fill="#e6a99b" d="M0 136h1440v26h-1440z"/><path fill="#dd8795" d="M0 162h1440v58h-1440z"/><circle cx="650" cy="138" r="44" fill="#f8e3bf"/><path fill="#8fb3ad" d="M420 58h190v5h-190z"/><path fill="#5d9aa3" d="M480 64h250v5h-250z"/><path fill="#cdb9a7" d="M860 100h210v5h-210z"/><path fill="#e6a99b" d="M330 130h160v5h-160z"/><path fill="#dd8795" d="M560 157h240v5h-240z"/><path fill="#3f7f8a" d="M0 176h1440v20h-1440z"/><path fill="#f8e3bf" d="M590 180h120v2h-120z"/><path fill="#f8e3bf" d="M612 185h76v2h-76z"/><path fill="#f8e3bf" d="M600 190h104v2h-104z"/><path fill="#f8e3bf" d="M640 194h40v2h-40z"/><path fill="#1b2a41" d="M0 196h1440v24h-1440z"/><path fill="#b9d6cb" d="M786 118h104v80h-104z"/><path fill="#b9d6cb" d="M813 112h50v8h-50z"/><path fill="#b9d6cb" d="M819 104h38v16h-38z"/><path fill="#b9d6cb" d="M825 96h26v24h-26z"/><path fill="#e08a9b" d="M833 80h10v100h-10z"/><path fill="#1b2a41" d="M836.5 66h3v16h-3z"/><path fill="#e08a9b" d="M790 122h38v2.5h-38z"/><path fill="#f8dca6" d="M794.5 126h29v8.28h-29z"/><path fill="#e08a9b" d="M848 122h38v2.5h-38z"/><path fill="#f8dca6" d="M852.5 126h29v8.28h-29z"/><path fill="#e08a9b" d="M790 140h38v2.5h-38z"/><path fill="#f8dca6" d="M794.5 144h29v8.28h-29z"/><path fill="#e08a9b" d="M848 140h38v2.5h-38z"/><path fill="#f8dca6" d="M852.5 144h29v8.28h-29z"/><path fill="#e08a9b" d="M790 158h38v2.5h-38z"/><path fill="#f8dca6" d="M794.5 162h29v8.28h-29z"/><path fill="#e08a9b" d="M848 158h38v2.5h-38z"/><path fill="#f8dca6" d="M852.5 162h29v8.28h-29z"/><path fill="#e08a9b" d="M790 183h96v4h-96z"/><path fill="#1b2a41" d="M794 187h88v11h-88z"/><path fill="#f8dca6" d="M800 189h9v7h-9z"/><path fill="#f8dca6" d="M816 189h9v7h-9z"/><path fill="#f8dca6" d="M832 189h9v7h-9z"/><path fill="#f8dca6" d="M848 189h9v7h-9z"/><path fill="#f8dca6" d="M864 189h9v7h-9z"/><path fill="#f2c9bd" d="M894 84h132v114h-132z"/><path fill="#f2c9bd" d="M900.68 78h50v8h-50z"/><path fill="#f2c9bd" d="M906.68 70h38v16h-38z"/><path fill="#f2c9bd" d="M912.68 62h26v24h-26z"/><path fill="#4f97a0" d="M920.68 46h10v134h-10z"/><path fill="#1b2a41" d="M924.18 32h3v16h-3z"/><path fill="#4f97a0" d="M935.68 88h86.32v2.5h-86.32z"/><path fill="#1b2a41" d="M940.18 92h17.08v10.12h-17.08z"/><path fill="#1b2a41" d="M960.26 92h17.08v10.12h-17.08z"/><path fill="#1b2a41" d="M980.34 92h17.08v10.12h-17.08z"/><path fill="#f8dca6" d="M1000.42 92h17.08v10.12h-17.08z"/><path fill="#4f97a0" d="M935.68 110h86.32v2.5h-86.32z"/><path fill="#1b2a41" d="M940.18 114h17.08v10.12h-17.08z"/><path fill="#f8dca6" d="M960.26 114h17.08v10.12h-17.08z"/><path fill="#f8dca6" d="M980.34 114h17.08v10.12h-17.08z"/><path fill="#f8dca6" d="M1000.42 114h17.08v10.12h-17.08z"/><path fill="#4f97a0" d="M935.68 132h86.32v2.5h-86.32z"/><path fill="#f8dca6" d="M940.18 136h17.08v10.12h-17.08z"/><path fill="#1b2a41" d="M960.26 136h17.08v10.12h-17.08z"/><path fill="#1b2a41" d="M980.34 136h17.08v10.12h-17.08z"/><path fill="#1b2a41" d="M1000.42 136h17.08v10.12h-17.08z"/><path fill="#4f97a0" d="M935.68 154h86.32v2.5h-86.32z"/><path fill="#1b2a41" d="M940.18 158h17.08v10.12h-17.08z"/><path fill="#f8dca6" d="M960.26 158h17.08v10.12h-17.08z"/><path fill="#f8dca6" d="M980.34 158h17.08v10.12h-17.08z"/><path fill="#1b2a41" d="M1000.42 158h17.08v10.12h-17.08z"/><path fill="#4f97a0" d="M898 183h124v4h-124z"/><path fill="#1b2a41" d="M902 187h116v11h-116z"/><path fill="#f8dca6" d="M908 189h9v7h-9z"/><path fill="#f8dca6" d="M924 189h9v7h-9z"/><path fill="#f8dca6" d="M940 189h9v7h-9z"/><path fill="#f8dca6" d="M956 189h9v7h-9z"/><path fill="#f8dca6" d="M972 189h9v7h-9z"/><path fill="#f8dca6" d="M988 189h9v7h-9z"/><path fill="#f6e6cf" d="M1030 124h92v74h-92z"/><path fill="#f6e6cf" d="M1071.24 118h50v8h-50z"/><path fill="#f6e6cf" d="M1077.24 110h38v16h-38z"/><path fill="#f6e6cf" d="M1083.24 102h26v24h-26z"/><path fill="#e08a9b" d="M1091.24 86h10v94h-10z"/><path fill="#1b2a41" d="M1094.74 72h3v16h-3z"/><path fill="#e08a9b" d="M1034 128h52.24v2.5h-52.24z"/><path fill="#1b2a41" d="M1038.5 132h20.12v7.36h-20.12z"/><path fill="#1b2a41" d="M1061.62 132h20.12v7.36h-20.12z"/><path fill="#e08a9b" d="M1034 144h52.24v2.5h-52.24z"/><path fill="#1b2a41" d="M1038.5 148h20.12v7.36h-20.12z"/><path fill="#f8dca6" d="M1061.62 148h20.12v7.36h-20.12z"/><path fill="#e08a9b" d="M1034 160h52.24v2.5h-52.24z"/><path fill="#1b2a41" d="M1038.5 164h20.12v7.36h-20.12z"/><path fill="#1b2a41" d="M1061.62 164h20.12v7.36h-20.12z"/><path fill="#e08a9b" d="M1034 183h84v4h-84z"/><path fill="#1b2a41" d="M1038 187h76v11h-76z"/><path fill="#f8dca6" d="M1044 189h9v7h-9z"/><path fill="#f8dca6" d="M1060 189h9v7h-9z"/><path fill="#f8dca6" d="M1076 189h9v7h-9z"/><path fill="#f8dca6" d="M1092 189h9v7h-9z"/><path fill="#a9cdc8" d="M1126 72h146v126h-146z"/><path fill="#a9cdc8" d="M1174 66h50v8h-50z"/><path fill="#a9cdc8" d="M1180 58h38v16h-38z"/><path fill="#a9cdc8" d="M1186 50h26v24h-26z"/><path fill="#f6e6cf" d="M1194 34h10v146h-10z"/><path fill="#1b2a41" d="M1197.5 20h3v16h-3z"/><path fill="#f6e6cf" d="M1130 76h59v2.5h-59z"/><path fill="#1b2a41" d="M1134.5 80h23.5v9.2h-23.5z"/><path fill="#f8dca6" d="M1161 80h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1209 76h59v2.5h-59z"/><path fill="#1b2a41" d="M1213.5 80h23.5v9.2h-23.5z"/><path fill="#f8dca6" d="M1240 80h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1130 96h59v2.5h-59z"/><path fill="#1b2a41" d="M1134.5 100h23.5v9.2h-23.5z"/><path fill="#1b2a41" d="M1161 100h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1209 96h59v2.5h-59z"/><path fill="#1b2a41" d="M1213.5 100h23.5v9.2h-23.5z"/><path fill="#f8dca6" d="M1240 100h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1130 116h59v2.5h-59z"/><path fill="#1b2a41" d="M1134.5 120h23.5v9.2h-23.5z"/><path fill="#1b2a41" d="M1161 120h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1209 116h59v2.5h-59z"/><path fill="#1b2a41" d="M1213.5 120h23.5v9.2h-23.5z"/><path fill="#1b2a41" d="M1240 120h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1130 136h59v2.5h-59z"/><path fill="#1b2a41" d="M1134.5 140h23.5v9.2h-23.5z"/><path fill="#f8dca6" d="M1161 140h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1209 136h59v2.5h-59z"/><path fill="#1b2a41" d="M1213.5 140h23.5v9.2h-23.5z"/><path fill="#1b2a41" d="M1240 140h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1130 156h59v2.5h-59z"/><path fill="#f8dca6" d="M1134.5 160h23.5v9.2h-23.5z"/><path fill="#f8dca6" d="M1161 160h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1209 156h59v2.5h-59z"/><path fill="#1b2a41" d="M1213.5 160h23.5v9.2h-23.5z"/><path fill="#f8dca6" d="M1240 160h23.5v9.2h-23.5z"/><path fill="#f6e6cf" d="M1130 183h138v4h-138z"/><path fill="#1b2a41" d="M1134 187h130v11h-130z"/><path fill="#f8dca6" d="M1140 189h9v7h-9z"/><path fill="#f8dca6" d="M1156 189h9v7h-9z"/><path fill="#f8dca6" d="M1172 189h9v7h-9z"/><path fill="#f8dca6" d="M1188 189h9v7h-9z"/><path fill="#f8dca6" d="M1204 189h9v7h-9z"/><path fill="#f8dca6" d="M1220 189h9v7h-9z"/><path fill="#f8dca6" d="M1236 189h9v7h-9z"/><path fill="#eeb0ae" d="M1276 106h164v92h-164z"/><path fill="#eeb0ae" d="M1300.2 100h50v8h-50z"/><path fill="#eeb0ae" d="M1306.2 92h38v16h-38z"/><path fill="#eeb0ae" d="M1312.2 84h26v24h-26z"/><path fill="#f6e6cf" d="M1320.2 68h10v112h-10z"/><path fill="#1b2a41" d="M1323.7 54h3v16h-3z"/><path fill="#f6e6cf" d="M1280 110h35.2v2.5h-35.2z"/><path fill="#f8dca6" d="M1284.5 114h26.2v7.59h-26.2z"/><path fill="#f6e6cf" d="M1335.2 110h100.8v2.5h-100.8z"/><path fill="#1b2a41" d="M1339.7 114h20.7v7.59h-20.7z"/><path fill="#f8dca6" d="M1363.4 114h20.7v7.59h-20.7z"/><path fill="#1b2a41" d="M1387.1 114h20.7v7.59h-20.7z"/><path fill="#1b2a41" d="M1410.8 114h20.7v7.59h-20.7z"/><path fill="#f6e6cf" d="M1280 126.5h35.2v2.5h-35.2z"/><path fill="#f8dca6" d="M1284.5 130.5h26.2v7.59h-26.2z"/><path fill="#f6e6cf" d="M1335.2 126.5h100.8v2.5h-100.8z"/><path fill="#1b2a41" d="M1339.7 130.5h20.7v7.59h-20.7z"/><path fill="#f8dca6" d="M1363.4 130.5h20.7v7.59h-20.7z"/><path fill="#f8dca6" d="M1387.1 130.5h20.7v7.59h-20.7z"/><path fill="#f8dca6" d="M1410.8 130.5h20.7v7.59h-20.7z"/><path fill="#f6e6cf" d="M1280 143h35.2v2.5h-35.2z"/><path fill="#1b2a41" d="M1284.5 147h26.2v7.59h-26.2z"/><path fill="#f6e6cf" d="M1335.2 143h100.8v2.5h-100.8z"/><path fill="#f8dca6" d="M1339.7 147h20.7v7.59h-20.7z"/><path fill="#f8dca6" d="M1363.4 147h20.7v7.59h-20.7z"/><path fill="#1b2a41" d="M1387.1 147h20.7v7.59h-20.7z"/><path fill="#f8dca6" d="M1410.8 147h20.7v7.59h-20.7z"/><path fill="#f6e6cf" d="M1280 159.5h35.2v2.5h-35.2z"/><path fill="#1b2a41" d="M1284.5 163.5h26.2v7.59h-26.2z"/><path fill="#f6e6cf" d="M1335.2 159.5h100.8v2.5h-100.8z"/><path fill="#1b2a41" d="M1339.7 163.5h20.7v7.59h-20.7z"/><path fill="#f8dca6" d="M1363.4 163.5h20.7v7.59h-20.7z"/><path fill="#f8dca6" d="M1387.1 163.5h20.7v7.59h-20.7z"/><path fill="#f8dca6" d="M1410.8 163.5h20.7v7.59h-20.7z"/><path fill="#f6e6cf" d="M1280 183h156v4h-156z"/><path fill="#1b2a41" d="M1284 187h148v11h-148z"/><path fill="#f8dca6" d="M1290 189h9v7h-9z"/><path fill="#f8dca6" d="M1306 189h9v7h-9z"/><path fill="#f8dca6" d="M1322 189h9v7h-9z"/><path fill="#f8dca6" d="M1338 189h9v7h-9z"/><path fill="#f8dca6" d="M1354 189h9v7h-9z"/><path fill="#f8dca6" d="M1370 189h9v7h-9z"/><path fill="#f8dca6" d="M1386 189h9v7h-9z"/><path fill="#f8dca6" d="M1402 189h9v7h-9z"/><path fill="#1b2a41" d="M748.09 206Q754.4 135.6 766.16 78h3.91Q761.75 142 756.6 206z"/><path fill="#1b2a41" d="M768.0 78.0Q744.2 68.7 724.7 92.6Q746.4 80.3 768.0 78.0z"/><path fill="#1b2a41" d="M768.0 78.0Q746.1 52.5 728.2 83.1Q748.1 71.3 768.0 78.0z"/><path fill="#1b2a41" d="M768.0 78.0Q756.6 43.4 747.3 73.9Q757.6 64.8 768.0 78.0z"/><path fill="#1b2a41" d="M768.0 78.0Q767.4 46.0 766.9 71.8Q767.5 65.0 768.0 78.0z"/><path fill="#1b2a41" d="M768.0 78.0Q778.8 42.7 787.5 73.4Q777.8 64.5 768.0 78.0z"/><path fill="#1b2a41" d="M768.0 78.0Q789.5 51.2 807.0 82.2Q787.5 70.6 768.0 78.0z"/><path fill="#1b2a41" d="M768.0 78.0Q791.8 68.7 811.3 92.6Q789.6 80.3 768.0 78.0z"/><path fill="#1b2a41" d="M768.0 78.0Q786.0 85.4 800.8 99.1Q784.4 88.3 768.0 78.0z"/><path fill="#1b2a41" d="M768.0 78.0Q750.0 85.4 735.2 99.1Q751.6 88.3 768.0 78.0z"/><path fill="#1b2a41" d="M711.11 206Q712.2 159.8 700.64 122h2.89Q715.25 164 717.4 206z"/><path fill="#1b2a41" d="M702.0 122.0Q684.4 115.1 670.0 132.8Q686.0 123.7 702.0 122.0z"/><path fill="#1b2a41" d="M702.0 122.0Q685.8 103.1 672.6 125.7Q687.3 117.1 702.0 122.0z"/><path fill="#1b2a41" d="M702.0 122.0Q693.6 96.4 686.7 118.9Q694.3 112.3 702.0 122.0z"/><path fill="#1b2a41" d="M702.0 122.0Q701.6 98.4 701.2 117.4Q701.6 112.4 702.0 122.0z"/><path fill="#1b2a41" d="M702.0 122.0Q709.9 95.9 716.5 118.6Q709.2 112.0 702.0 122.0z"/><path fill="#1b2a41" d="M702.0 122.0Q717.9 102.2 730.8 125.1Q716.4 116.5 702.0 122.0z"/><path fill="#1b2a41" d="M702.0 122.0Q719.6 115.1 734.0 132.8Q718.0 123.7 702.0 122.0z"/><path fill="#1b2a41" d="M702.0 122.0Q715.3 127.4 726.3 137.6Q714.1 129.6 702.0 122.0z"/><path fill="#1b2a41" d="M702.0 122.0Q688.7 127.4 677.7 137.6Q689.9 129.6 702.0 122.0z"/><path fill="#1b2a41" d="M1012.77 206Q1014.8 148.8 1006.48 102h3.23Q1018.75 154 1019.8 206z"/><path fill="#1b2a41" d="M1008.0 102.0Q988.3 94.3 972.3 114.0Q990.1 103.9 1008.0 102.0z"/><path fill="#1b2a41" d="M1008.0 102.0Q989.9 80.9 975.1 106.2Q991.5 96.5 1008.0 102.0z"/><path fill="#1b2a41" d="M1008.0 102.0Q998.6 73.4 990.9 98.6Q999.4 91.1 1008.0 102.0z"/><path fill="#1b2a41" d="M1008.0 102.0Q1007.5 75.6 1007.1 96.9Q1007.6 91.2 1008.0 102.0z"/><path fill="#1b2a41" d="M1008.0 102.0Q1016.9 72.8 1024.2 98.2Q1016.1 90.8 1008.0 102.0z"/><path fill="#1b2a41" d="M1008.0 102.0Q1025.7 79.8 1040.2 105.5Q1024.1 95.9 1008.0 102.0z"/><path fill="#1b2a41" d="M1008.0 102.0Q1027.7 94.3 1043.7 114.0Q1025.9 103.9 1008.0 102.0z"/><path fill="#1b2a41" d="M1008.0 102.0Q1022.9 108.1 1035.1 119.4Q1021.6 110.5 1008.0 102.0z"/><path fill="#1b2a41" d="M1008.0 102.0Q993.1 108.1 980.9 119.4Q994.4 110.5 1008.0 102.0z"/><path fill="#1b2a41" d="M1258.26 206Q1263.8 136.7 1272.24 80h3.74Q1270.5 143 1266.4 206z"/><path fill="#1b2a41" d="M1274.0 80.0Q1251.2 71.1 1232.6 93.9Q1253.3 82.2 1274.0 80.0z"/><path fill="#1b2a41" d="M1274.0 80.0Q1253.0 55.6 1235.9 84.8Q1254.9 73.6 1274.0 80.0z"/><path fill="#1b2a41" d="M1274.0 80.0Q1263.1 46.9 1254.2 76.0Q1264.1 67.4 1274.0 80.0z"/><path fill="#1b2a41" d="M1274.0 80.0Q1273.4 49.4 1273.0 74.1Q1273.5 67.5 1274.0 80.0z"/><path fill="#1b2a41" d="M1274.0 80.0Q1284.3 46.2 1292.7 75.6Q1283.3 67.0 1274.0 80.0z"/><path fill="#1b2a41" d="M1274.0 80.0Q1294.5 54.3 1311.3 84.0Q1292.7 72.9 1274.0 80.0z"/><path fill="#1b2a41" d="M1274.0 80.0Q1296.8 71.1 1315.4 93.9Q1294.7 82.2 1274.0 80.0z"/><path fill="#1b2a41" d="M1274.0 80.0Q1291.3 87.0 1305.4 100.2Q1289.7 89.9 1274.0 80.0z"/><path fill="#1b2a41" d="M1274.0 80.0Q1256.7 87.0 1242.6 100.2Q1258.3 89.9 1274.0 80.0z"/><path fill="#1b2a41" d="M1394.77 206Q1396.5 155.4 1386.48 114h3.23Q1400.25 160 1401.8 206z"/><path fill="#1b2a41" d="M1388.0 114.0Q1368.3 106.3 1352.3 126.0Q1370.1 115.9 1388.0 114.0z"/><path fill="#1b2a41" d="M1388.0 114.0Q1369.9 92.9 1355.1 118.2Q1371.5 108.5 1388.0 114.0z"/><path fill="#1b2a41" d="M1388.0 114.0Q1378.6 85.4 1370.9 110.6Q1379.4 103.1 1388.0 114.0z"/><path fill="#1b2a41" d="M1388.0 114.0Q1387.5 87.6 1387.1 108.9Q1387.6 103.2 1388.0 114.0z"/><path fill="#1b2a41" d="M1388.0 114.0Q1396.9 84.8 1404.2 110.2Q1396.1 102.8 1388.0 114.0z"/><path fill="#1b2a41" d="M1388.0 114.0Q1405.7 91.8 1420.2 117.5Q1404.1 107.9 1388.0 114.0z"/><path fill="#1b2a41" d="M1388.0 114.0Q1407.7 106.3 1423.7 126.0Q1405.9 115.9 1388.0 114.0z"/><path fill="#1b2a41" d="M1388.0 114.0Q1402.9 120.1 1415.1 131.4Q1401.6 122.5 1388.0 114.0z"/><path fill="#1b2a41" d="M1388.0 114.0Q1373.1 120.1 1360.9 131.4Q1374.4 122.5 1388.0 114.0z"/><path fill="#1b2a41" d="M517.892 206Q521.2 171.9 527.008 144h2.108Q525.1 175 522.48 206z"/><path fill="#1b2a41" d="M528.0 144.0Q515.2 139.0 504.7 151.9Q516.3 145.3 528.0 144.0z"/><path fill="#1b2a41" d="M528.0 144.0Q516.2 130.2 506.5 146.7Q517.3 140.4 528.0 144.0z"/><path fill="#1b2a41" d="M528.0 144.0Q521.9 125.3 516.8 141.8Q522.4 136.9 528.0 144.0z"/><path fill="#1b2a41" d="M528.0 144.0Q527.7 126.8 527.4 140.7Q527.7 137.0 528.0 144.0z"/><path fill="#1b2a41" d="M528.0 144.0Q533.8 125.0 538.5 141.5Q533.3 136.7 528.0 144.0z"/><path fill="#1b2a41" d="M528.0 144.0Q539.6 129.5 549.0 146.3Q538.5 140.0 528.0 144.0z"/><path fill="#1b2a41" d="M528.0 144.0Q540.8 139.0 551.3 151.9Q539.7 145.3 528.0 144.0z"/><path fill="#1b2a41" d="M528.0 144.0Q537.7 148.0 545.7 155.4Q536.8 149.6 528.0 144.0z"/><path fill="#1b2a41" d="M528.0 144.0Q518.3 148.0 510.3 155.4Q519.2 149.6 528.0 144.0z"/><path fill="#f2ead9" d="M900 206h118l-3-9-26-4-22-10h-28l-20 11-17 3z"/><path fill="#1b2a41" d="M925 192l16-8h12v8zM957 184h8l16 9h-24z"/><circle cx="923" cy="206" r="8" fill="#1b2a41"/><circle cx="923" cy="206" r="3.4" fill="#f2ead9"/><circle cx="995" cy="206" r="8" fill="#1b2a41"/><circle cx="995" cy="206" r="3.4" fill="#f2ead9"/><path fill="#f8dca6" d="M1014 198h5v3h-5z"/><path fill="#33465f" d="M0 206h900v1.5h-900z"/><path fill="#33465f" d="M1022 206h420v1.5h-420z"/></svg>
+    <div class="wrap">
+      <h2 id="context" aria-live="polite">Waiting for controller</h2>
+      <nav aria-label="Keys that switch the mode">
+        <p>On the PS5 keyboard:</p>
+        <span id="automatic" hidden><kbd>F5</kbd> Automatic</span>
+        <span id="menu"><kbd>F1</kbd> Menu</span>
+        <span id="gameplay"><kbd>F2</kbd> On foot</span>
+        <span id="vehicle"><kbd>F3</kbd> Car</span>
+        <span id="minigame" hidden><kbd>F4</kbd> Hotwire</span>
+        <span id="byHand" hidden><kbd>F6</kbd> <span id="byHandDoes">Switch by hand</span></span>
+      </nav>
+    </div>
+  </div>
+  <main class="wrap">
+    <noscript>Enable JavaScript to see the play session.</noscript>
+    <div class="hint" id="modeNote" role="status" hidden>
+      <p id="contextReason" hidden></p>
+      <p id="contextAssumptions" hidden></p>
+    </div>
+    <p id="pedals" class="hint" hidden>If the car doesn’t move, release the accelerator key and press it again.</p>
+    <p id="hotwire" class="hint" hidden>Hold the right stick: move the mouse, then stop. The stick stays there. Hold the middle button to center it.</p>
+    <p id="kept" role="status" hidden></p>
+    <p id="profileProblem" role="alert" hidden></p>
+    <section id="sensitivity" aria-labelledby="sensitivityTitle" hidden>
+      <h2 id="sensitivityTitle">Mouse sensitivity</h2>
+      <div class="setting">
+        <label for="normalNumber">Normal</label>
+        <input type="range" id="normalRange" min="0.1" max="5" step="0.05" value="1.7" aria-label="Normal sensitivity" disabled>
+        <input type="number" id="normalNumber" min="0.1" max="5" step="any" value="1.7" disabled>
+      </div>
+      <div class="setting">
+        <label for="aimNumber">Aiming</label>
+        <input type="range" id="aimRange" min="0.1" max="5" step="0.05" value="1.2" aria-label="Aiming sensitivity" disabled>
+        <input type="number" id="aimNumber" min="0.1" max="5" step="any" value="1.2" disabled>
+      </div>
+      <button id="sensitivityReset" title="1.7 and 1.2" disabled>Default</button>
+      <span id="sensitivityState" role="status"></span>
+    </section>
+    <section id="keyEditor" aria-label="Keys" hidden>
+      <div id="keyModes" role="group" aria-label="Show the keys for"></div>
+      <p id="keysFor" hidden></p>
+      <div class="keyTools">
+        <input id="keySearch" type="search" placeholder="Find an action" aria-label="Find an action">
+        <button id="showBoards" aria-expanded="false" aria-controls="boards">Show keyboard</button>
+        <button id="keysUndo" hidden>Undo</button>
+        <button id="keysReset" hidden>Reset all modes</button>
+        <span id="keysState" role="status"></span>
+      </div>
+      <div id="adding" tabindex="-1" hidden>
+        <p id="addingWhat"></p>
+        <label>How <select id="addTrigger"></select></label>
+        <label>While holding <select id="addHold"></select></label>
+        <button id="addCancel">Cancel</button>
+      </div>
+      <div class="boards" id="boards"><div id="mainKeys"></div><div id="moreKeys"></div></div>
+      <div class="lower">
+        <div class="side"><div id="mouseKeys"></div><div id="numberKeys"></div></div>
+        <div class="list"><div id="keyDetails" hidden></div><div id="actionList"></div></div>
+      </div>
+    </section>
+    <details id="troubleshooting">
+      <summary>Troubleshooting</summary>
+      <div class="grid">
+      <section>
+        <h3>Keys and mouse</h3><div id="keys" class="chips">—</div>
+        <h3>Actions before mapping</h3><div id="actions" class="chips">—</div>
+        <h3>Layers</h3><div id="layers" class="chips">—</div>
+      </section>
+      <section id="controller">
+        <div class="frameHeading">
+          <h3>Virtual controller</h3>
+          <span id="frameState" role="status">No current frame</span>
+        </div>
+        <div id="buttons" class="chips">—</div>
+        <div class="sticks">
+          <figure>
+            <figcaption>Left stick</figcaption>
+            <svg viewBox="-58 -58 116 116" aria-hidden="true">
+              <circle r="50"/><circle r="25"/><path d="M-50 0H50M0-50V50"/><circle id="leftDot" r="6"/>
+            </svg>
+            <output id="left">—</output>
+          </figure>
+          <figure>
+            <figcaption>Right stick</figcaption>
+            <svg viewBox="-58 -58 116 116" aria-hidden="true">
+              <circle r="50"/><circle r="25"/><path d="M-50 0H50M0-50V50"/>
+              <g id="held" visibility="hidden"><line id="heldLine"/><circle id="heldRing" r="8"/></g>
+              <circle id="rightDot" r="5"/>
+            </svg>
+            <output id="right">—</output>
+          </figure>
+        </div>
+        <div class="trigger"><label for="l2">L2</label><progress id="l2" value="0" max="255"></progress><output id="l2value">—</output></div>
+        <div class="trigger"><label for="r2">R2</label><progress id="r2" value="0" max="255"></progress><output id="r2value">—</output></div>
+      </section>
+      </div>
+      <dl class="facts hotwireOnly"><dt>Held stick position, X / Y</dt><dd id="heldPoint">—</dd></dl>
+      <dl class="facts" id="camera">
+        <dt>Turn requested since the start, yaw / pitch</dt><dd id="turned">—</dd>
+        <dt>Full right stick, horizontal</dt><dd id="full">—</dd>
+      </dl>
+      <section id="mouseMeasured" aria-labelledby="measuredTitle" hidden>
+        <div class="frameHeading">
+          <h3 id="measuredTitle">Mouse, measured</h3>
+          <span id="measuredRoute"></span>
+        </div>
+        <p id="mouseDelivery" role="status"></p>
+        <div class="grid">
+          <div id="mouseTotals" hidden>
+            <h4>Session totals, net counts X / Y <span id="measuredAt"></span></h4>
+            <dl class="facts">
+              <dt>Raw USB</dt><dd id="aimRaw"></dd>
+              <dt>Blocked by input</dt><dd id="aimBlocked"></dd>
+              <dt>Other controls</dt><dd id="aimOther"></dd>
+              <dt>Skipped by camera</dt><dd id="aimSkipped"></dd>
+              <dt>Sent to calculation</dt><dd id="aimSent"></dd>
+              <dt>To game interface</dt><dd id="aimToGame"></dd>
+              <dt>Calculated yaw / pitch</dt><dd id="aimDegrees"></dd>
+              <dt>Motion rate</dt><dd id="aimHz"></dd>
+              <dt>USB reports lost</dt><dd id="aimLost"></dd>
+            </dl>
+          </div>
+          <div>
+            <h4>Last movement <span id="movedAt"></span></h4>
+            <p id="moveHint">Waiting for a completed movement.</p>
+            <dl class="facts" id="moveDetails" hidden>
+              <dt>Duration</dt><dd id="moveMs"></dd>
+              <dt>Reports</dt><dd id="moveReports"></dd>
+              <dt>Raw X / Y</dt><dd id="moveRaw"></dd>
+              <dt>Sent X / Y</dt><dd id="moveSent"></dd>
+              <dt>Calculated yaw / pitch</dt><dd id="moveDegrees"></dd>
+              <dt>Peak speed</dt><dd id="movePeak"></dd>
+              <dt>Turn after stop</dt><dd id="moveAfter"></dd>
+              <dt>Stick after stop</dt><dd id="moveTail"></dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <p id="aimRoute" hidden></p>
+        <p id="gameCamera" role="status" hidden></p>
+        <p id="removal" role="status">Waiting for controller status</p>
+        <p id="profile" role="status">Built-in profile</p>
+        <p id="dropped">—</p>
+      </footer>
+    </details>
+    <p class="note">This page shows your keystrokes. Keep the link private.</p>
+  </main>
+</body>
+</html>

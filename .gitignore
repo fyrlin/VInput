@@ -1,0 +1,10 @@
+build/
+cmake-build-*/
+.idea/
+__pycache__/
+*.log
+
+build-cmake/
+dist/
+/native-*.jsonl
+/run*.jsonl

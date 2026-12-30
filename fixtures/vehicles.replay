@@ -1,0 +1,31 @@
+# Weapon wheel, every vehicle profile, and rebinding. For UI prototypes.
+@0 down W
+@50 down Tab
+@60 radial 8
+@120 mouse 90 0
+@200 mouse 60 60
+@400 radial confirm
+@410 up Tab
+@500 context vehicle
+@520 down A
+@700 up A
+@800 context motorcycle
+@820 down Shift
+@1000 up Shift
+@1100 context boat
+@1120 down D
+@1300 up D
+@1400 context helicopter
+@1420 down Kp8
+@1440 down Kp6
+@1700 up Kp6
+@1720 up Kp8
+@1800 up W
+@1900 context menu
+@1950 mouse 150 -80
+@2000 capture
+@2400 down Mouse5
+@2450 up Mouse5
+@2500 capture
+@2800 down Esc
+@2850 up Esc

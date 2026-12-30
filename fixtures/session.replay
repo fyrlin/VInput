@@ -1,0 +1,36 @@
+# One second of mixed input, timestamped in milliseconds. See docs/REPLAY-FORMAT.md.
+# Taps and motion are deliberately shorter than a 30 fps frame.
+@0 viewport 1920 1080
+@2 down W
+@5 mouse 10 -2
+@6 mouse 10 -2
+@7 mouse 10 -2
+# Two jumps inside one 30 fps frame
+@40 down Space
+@44 up Space
+@48 down Space
+@52 up Space
+@70 down RMB
+@75 mouse -40 8
+@90 up RMB
+@110 wheel -2
+# Open the map with M while still walking, click, close with M
+@200 down M
+@203 context map
+@230 up M
+@260 mouse 120 60
+@300 down LMB
+@306 up LMB
+@350 down M
+@353 context gameplay
+@380 up M
+# W is still held: movement must have resumed
+@400 prompt interact 250
+@420 down E
+@700 up E
+# Two counts of jitter must not take over from the controller; real motion must
+@750 controller
+@1010 mouse 1 0
+@1011 mouse -1 0
+@1050 mouse 30 0
+@1100 up W

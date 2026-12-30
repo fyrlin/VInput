@@ -1,0 +1,19 @@
+{"diag":1,"type":"hello","time_us":0,"mode":"watch","version":"synthetic-v1","system":"Synthetic host, no hardware","seconds":120,"synthetic":true}
+diagnostic output starts here
+{"diag":1,"type":"input",
+null
+[]
+{"diag":1,"type":"future","time_us":100,"note":"ignore this"}
+{"diag":1,"type":"device","time_us":150,"id":2,"path":"/dev/ugen9.2","vendor":65534,"product":2,"usable":true,"interfaces":[{"number":0,"endpoint":129,"max_packet":8,"interval":1,"keyboard":true,"mouse":false,"boot":true,"longest_report":8,"described":false,"system_driver":true}]}
+{"diag":1,"type":"taken","time_us":160,"id":2,"ok":true,"system_driver":false,"refused":0}
+{"diag":1,"type":"input","time_us":170,"id":2,"keys":"W","motion":[123],"reports":-5}
+{"diag":1,"type":"input","time_us":200,"id":2,"keys":["W"],"motion":[0,0],"wheel":0,"reports":1,"lost":0}
+{"diag":1,"type":"status","time_us":225,"id":2,"rate_hz":"fast","reports":null}
+{"diag":1,"type":"error","time_us":250,"id":2,"where":"test","errno":5,"text":"synthetic <sample> \u001b[31mred\u001b[0m\nsecond line"}
+{"diag":1,"type":"input","time_us":300,"id":2,"keys":[],"motion":[0,0],"wheel":0,"reports":2,"lost":1,"extra_field":true}
+{"diag":1,"type":"gone","time_us":400,"id":2}
+{"diag":1,"type":"input","time_us":410,"id":2,"keys":["A"],"motion":[0,0],"wheel":0,"reports":3,"lost":0}
+{"diag":1,"type":"device","time_us":420,"id":3,"path":"/dev/ugen9.3","vendor":65534,"product":3,"usable":true,"interfaces":[{"number":0,"endpoint":129,"max_packet":64,"interval":1,"keyboard":true,"mouse":true,"boot":false,"longest_report":9,"described":true,"system_driver":true}]}
+{"diag":1,"type":"taken","time_us":430,"id":3,"ok":false,"system_driver":true,"refused":0}
+{"diag":1,"type":"returned","time_us":450,"id":3,"ok":false,"system_driver":null}
+{"diag":1,"type":"end","time_us":460,"reason":"nothing_to_read"}

@@ -1,0 +1,227 @@
+/* Copyright (C) 2026 fyrlin
+   SPDX-License-Identifier: GPL-3.0-or-later */
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0; background: #f5e1d8; color: #1b2a41;
+  font: 15px/1.4 "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+}
+header { background: #1b2a41; color: #f8e3bf }
+.wrap { width: 93%; max-width: 1440px; margin: auto }
+.bar { display: flex; align-items: center }
+.end { flex: 1 }
+header .bar { height: 76px }
+.logo { width: 38px; margin-right: 10px; color: #1b2a41 }
+header strong { font-size: 23px; letter-spacing: -1px }
+h1, h2 { margin: 0 }
+h1 { margin-left: 20px; padding-left: 20px; border-left: 1px solid #d0aca3; font-size: 16px; font-weight: 500; color: #3a475c }
+h2 { font-size: 17px; font-weight: 600; letter-spacing: -.3px }
+.bar svg:not(.logo) { flex-shrink: 0; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+button {
+  background: transparent; border: 1px solid transparent; border-radius: 4px;
+  padding: 0 10px; height: 40px; font: 600 14px "Helvetica Neue", Arial, "Liberation Sans", sans-serif; color: #1b2a41;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+button:hover { background: #fbeee6; color: #1b2a41 }
+button:disabled { opacity: .35; cursor: default }
+:focus { outline: 3px solid #1b2a41; outline-offset: 2px }
+:focus:not(:focus-visible) { outline: none }
+#load { background: #1b2a41; color: #fff; padding: 0 16px; margin-left: 10px }
+#load:hover, #play:hover { background: #1b2a41 }
+#load svg { margin-right: 9px }
+main.wrap { padding: 32px 0 }
+#error, #warnings { padding: 12px 16px; color: #9c1c2e; background: #fbeee6; overflow-wrap: anywhere }
+#error { margin: 0 0 18px; border-radius: 8px }
+.workspace { position: relative; padding-right: calc(29% + 22px) }
+.player, aside, .chapters {
+  background: #fffaf3; border: 1px solid #d0aca3; border-radius: 4px;
+}
+.player { overflow: hidden }
+.large .workspace { padding-right: 0 }
+.scene, .scene + #prompts { color: #f8f8f7 }
+.scene { width: 100%; padding-top: 56.25%; position: relative; overflow: hidden; background: #3a3936 }
+#coast, .hud, #wheel, #prompts, #feedback, #cursor { position: absolute }
+#coast { left: 0; top: 0; width: 100%; height: 100%; filter: saturate(.55) brightness(.9) }
+.hud { top: 5%; left: 3%; right: 3%; display: flex; justify-content: space-between }
+.badge, .prompt, #feedback { background: rgba(15,12,26,.84); border: 1px solid rgba(255,255,255,.2) }
+.badge { padding: 7px 12px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; border-radius: 9px }
+.badge svg { width: 20px; height: 20px; margin-right: 8px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.6 }
+.badge i, #held::before { width: 8px; height: 8px; display: inline-block; border-radius: 50%; background: #e5e2d9; margin-right: 9px }
+#prompts { bottom: 8%; left: 4%; right: 4%; display: flex; justify-content: center; flex-wrap: wrap; max-height: 73%; overflow: auto }
+.prompt {
+  margin: 5px; display: inline-flex; align-items: center; border-radius: 12px; padding: 11px 20px 11px 14px;
+  font-weight: 600; font-size: 17px; text-shadow: 0 2px 3px #121212; overflow-wrap: anywhere;
+}
+.prompt small { display: block; font-size: 11px; color: #e5e2d9; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px }
+.prompt.disabled { opacity: .56 }
+.key { display: inline-flex; position: relative; align-items: center; justify-content: center; flex-shrink: 0; height: 28px }
+.key img { display: block; height: 100%; width: auto }
+.prompt .key { height: 42px; margin: 0 16px 0 4px }
+.key svg { position: absolute; top: -14.0625%; height: 128.125%; overflow: visible }
+.fallback { color: #efeeed; border: 1px solid #95948e; background: #2f2f2d; border-radius: 7px; padding: 3px 6px; font-size: 13px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.pressed .fallback { color: #1d1d1c; background: #e5e2d9; text-shadow: none }
+#cursor { height: 32px; width: 32px; margin: -3px 0 0 -4px; pointer-events: none }
+#feedback { top: 19%; left: 50%; transform: translateX(-50%); border-radius: 8px; padding: 6px 12px; font-weight: 600 }
+#wheel { top: 50%; left: 50%; transform: translate(-50%,-50%); width: 40%; line-height: 0 }
+#wheel svg { width: 100%; height: auto; overflow: visible }
+.transport { padding: 10px 24px 18px }
+.track { position: relative; display: flex; height: 32px; align-items: center; margin-bottom: 4px }
+#seek { appearance: none; -webkit-appearance: none; margin: 0; width: 100%; height: 6px; background: #fbeee6; border-radius: 6px; cursor: pointer; accent-color: #1b2a41 }
+#seek::-moz-range-thumb { background: #1b2a41; width: 14px; height: 14px; border: none; border-radius: 50% }
+#seek::-webkit-slider-thumb { -webkit-appearance: none; background: #1b2a41; width: 14px; height: 14px; border-radius: 50% }
+#play { border-radius: 50%; width: 42px; height: 42px; background: #1b2a41; color: #fff; margin-right: 10px }
+#play svg { fill: currentColor }
+.clock, #frame, #count, #held, nav small { font-size: 13px; color: #3a475c; font-variant-numeric: tabular-nums }
+.clock { margin-left: 14px; white-space: nowrap }
+.clock b { color: #1b2a41; font-weight: 600; margin-right: 4px }
+#duration { margin-left: 4px }
+#rate { background: #fbeee6; height: 30px; min-width: 56px; margin-right: 10px }
+#rate:hover { background: #fbeee6 }
+aside { position: absolute; top: 0; bottom: 0; right: 0; width: 29%; display: flex; flex-direction: column; overflow: hidden }
+.summary, .chapters .bar { padding: 17px 20px }
+.summary { border-bottom: 1px solid #d0aca3 }
+.summary svg, .chapters svg { color: #1b2a41; margin-right: 11px }
+#count { padding: 2px 7px; background: #fbeee6; border-radius: 6px; margin-left: 10px }
+#held { color: #1b2a41 }
+#held::before { content: ""; height: 6px; width: 6px; margin-right: 6px }
+#warnings { font-size: 14px; max-height: 110px; overflow: auto }
+#bindings { height: 0; flex: 1; overflow: auto; padding: 6px 10px; scrollbar-color: #d0aca3 transparent; scrollbar-width: thin; outline-offset: -3px }
+.binding { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; min-height: 43px; border-radius: 7px; font-size: 14px; color: #1b2a41; overflow-wrap: anywhere }
+.binding.held { color: #1b2a41; background: #fbeee6 }
+.binding .keys { display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 65% }
+.binding .key { margin-left: 6px }
+.chapters { margin-top: 22px; padding-bottom: 18px }
+#filename { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16px }
+#frame { white-space: nowrap; margin-left: 8px }
+nav { display: flex; margin: 0 12px; padding: 4px; overflow-x: auto; scrollbar-color: #d0aca3 transparent; scrollbar-width: thin }
+nav button { flex: 1 0 auto; justify-content: flex-start; background: #fbeee6; padding: 0 15px; margin: 0 4px; height: 50px }
+nav small { font-weight: 500; margin-right: 11px }
+nav [aria-current] { border-color: #1b2a41; color: #1b2a41; background: #fbeee6 }
+nav [aria-current] small { color: #3a475c }
+.large aside { display: none }
+@media (max-width: 1020px) {
+  .workspace { padding: 0 }
+  aside { position: static; margin: 18px 0 0; width: 100% }
+  #bindings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: auto; height: auto; max-height: 315px }
+  .binding { margin: 0 4px }
+  main.wrap { display: flex; flex-direction: column; padding: 18px 0 }
+  .workspace { display: contents }
+  .chapters { margin-top: 18px }
+  aside { order: 2 }
+  #expand { display: none }
+}
+@media (max-width: 700px) {
+  header .bar { height: 64px }
+  .logo { width: 30px; margin-right: 6px }
+  header strong { font-size: 18px }
+  h1 { display: none }
+  #load { padding: 0 10px; margin-left: 0 }
+  #load svg { display: none }
+  .transport { padding: 3px 12px 10px }
+  .transport button { width: 32px; padding: 0 }
+  #play { width: 34px; height: 34px; margin-right: 3px }
+  #rate { margin: 0; min-width: 46px; font-size: 12px }
+  .clock { margin-left: 6px; font-size: 11px }
+  .clock b, #duration { margin: 0 }
+  .badge { padding: 4px 8px; font-size: 11px; border-radius: 6px }
+  .badge svg { height: 15px; width: 15px; margin-right: 5px }
+  #prompts { bottom: 5%; max-height: 75% }
+  .prompt { font-size: 12px; padding: 6px 9px; border-radius: 7px; margin: 2px }
+  .prompt small { font-size: 9px; letter-spacing: .5px }
+  .prompt .key { height: 26px; margin: 0 9px 0 0 }
+  #feedback { font-size: 11px; top: 23% }
+  #bindings { display: block }
+  .summary, .chapters .bar { padding: 14px }
+}
+@media (max-width: 380px) {
+  #load, #sample { padding: 0 6px; font-size: 12px }
+  .logo { width: 23px }
+  header strong { font-size: 16px }
+  .transport { padding: 2px 6px 8px }
+  .transport button { width: 28px }
+}
+
+/* Paths and live inputs in schema 2 recordings. */
+#telemetry {
+  display: flex; flex-wrap: wrap; align-items: center; padding: 10px 24px;
+  color: #3a475c; background: #fffaf3; font-size: 13px; font-variant-numeric: tabular-nums;
+}
+#layers { font-weight: 650; color: #1b2a41; margin-right: auto; overflow-wrap: anywhere }
+#movement, #steering { margin-left: 18px; white-space: pre }
+#meter {
+  position: absolute; top: 20%; left: 3%; padding: 12px 15px; border-radius: 12px;
+  background: rgba(15,12,26,.88); border: 1px solid rgba(255,255,255,.2); width: 224px;
+  font-size: 14px; font-variant-numeric: tabular-nums;
+}
+#meterTitle { font-size: inherit; letter-spacing: normal }
+.level { display: flex; align-items: center; margin-top: 7px; color: #e5e2d9; font-size: 13px }
+.level b { width: 40px; text-align: right }
+.rail { margin: 0 8px; flex: 1; background: #53524e; border-radius: 6px; overflow: hidden }
+.rail i { display: block; height: 7px; background: #e5e2d9 }
+.gesture { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center }
+.gesture small, .latched, .scope { color: #1b2a41; font-weight: 600; font-size: 12px }
+.gesture small { margin-left: 5px; text-transform: capitalize }
+.join { color: #3a475c; margin: 0 4px }
+.prompt { max-width: 100%; flex-wrap: wrap; justify-content: center }
+.prompt .gesture { margin-right: 6px }
+.prompt :is(.gesture small, .latched, .join) { color: #e5e2d9 }
+.prompt .gesture .key { margin: 0 4px }
+.prompt .gesture + span:not(.join) { margin-left: 6px }
+.latched { display: block }
+.binding.unavailable { opacity: .55 }
+.scope { grid-column: 1/-1; padding: 9px 10px; text-transform: uppercase; letter-spacing: 1px }
+@media (max-width: 700px) {
+  #telemetry { font-size: 11px; padding: 8px 12px }
+  #movement, #steering { margin-left: 8px }
+  #meter { top: 25%; width: 155px; padding: 6px 9px; font-size: 12px }
+  .level { margin-top: 3px; font-size: 11px }
+  #prompts { max-height: 55% }
+  .prompt .gesture .key { height: 24px }
+}
+
+/* Local scene selector and overlays shared with recorded UI frames. */
+#simulationBar { margin: 0 0 16px; font-size: 13px; color: #3a475c }
+.scenePick, #testControls, #simulationBar label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+#simulationBar select { background: #fffaf3; border: 1px solid #d0aca3; color: #1b2a41; padding: 7px 10px; border-radius: 7px; font: inherit; max-width: 100% }
+#previewType { color: #1b2a41; margin-left: 5px; font-weight: 580 }
+#testControls { margin-top: 12px; padding: 12px 16px; background: #fffaf3; border: 1px solid #d0aca3; border-radius: 4px; gap: 10px 15px }
+#testControls p { flex: 1 1 100%; margin: 0; color: #3a475c }
+#testReset { background: #fbeee6; height: 34px; font-size: 13px }
+.originalPad { width: 35px; height: 35px; stroke: #e5e2d9; stroke-width: 1.5; stroke-linecap: round; fill: none; margin-right: 12px }
+#mapView { position: absolute; inset: 0 }
+#mapView svg { display: block; width: 100%; height: 100% }
+#sceneView { position: absolute; top: 21%; left: 50%; transform: translateX(-50%); background: #1a1918ef;
+    color: #fff; padding: 16px; border: 1px solid #b7b6b355; border-radius: 15px; width: 54%; text-align: center;
+    box-shadow: 0 12px 40px #12121240; font-size: clamp(12px,1.1vw,17px) }
+#sceneView.wheel, #sceneView.map { left: 3%; transform: none; width: auto; text-align: left; padding: 10px 14px; border-radius: 10px }
+.viewTitle { font-weight: 650; color: #e5e2d9 }
+.slot { display: block; margin-top: 3px; font-size: .9em }
+.viewActions { margin-top: 12px; display: grid; grid-template-columns: repeat(2,1fr); gap: 7px }
+.radio .viewActions, .inventory .viewActions { grid-template-columns: repeat(3,1fr) }
+.viewActions span { border: 1px solid #4d4c48; background: #323230; padding: 11px 6px; border-radius: 7px }
+.viewActions .active { background: #e5e2d9; color: #21211f }
+.scene.interactive { cursor: none }
+.scene + #prompts { position: static; max-height: none; padding: 8px; background: #1a1a19 }
+.scene + #prompts .prompt { font-size: 15px; padding: 7px 10px }
+.scene + #prompts .gesture .key { height: 32px }
+@media (max-width: 850px) {
+  #testControls { padding: 10px }
+  #sceneView { padding: 9px; top: 22%; width: 78% }
+  #sceneView.wheel, #sceneView.map { padding: 6px; max-width: 28% }
+  .viewActions { gap: 4px; margin-top: 6px }
+  .viewActions span { padding: 5px 3px }
+  .scene + #prompts .prompt { font-size: 13px; padding: 5px }
+  .scene + #prompts .gesture .key { height: 26px }
+  #simulationBar label { min-width: 0 }
+}
+
+/* The bar of the play page */
+header strong { font: italic 700 23px/1.2 "ITC Avant Garde Gothic", "URW Gothic", "Century Gothic", Futura, "Trebuchet MS", sans-serif; color: #ee93a6; letter-spacing: 0 }
+header h1 { color: #f8e3bf; border-color: #5b6a80 }
+header .logo { color: #ee93a6 }
+header button:not(#load, #open) { color: #f8e3bf; background: none }
+header button:not(#load, #open):hover { background: #33465f }
+header :is(#load, #open), header :is(#load, #open):hover { color: #1b2a41; background: #f8e3bf }
+header #load svg { color: #1b2a41 }
+header :focus-visible { outline-color: #f8e3bf }
+h2 { font-family: "ITC Avant Garde Gothic", "URW Gothic", "Century Gothic", Futura, "Trebuchet MS", sans-serif }

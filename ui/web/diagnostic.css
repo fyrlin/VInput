@@ -1,0 +1,82 @@
+/* Copyright (C) 2026 fyrlin
+   SPDX-License-Identifier: GPL-3.0-or-later */
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: #f5e1d8; color: #1b2a41; font: 15px/1.45 "Helvetica Neue", Arial, "Liberation Sans", sans-serif; font-variant-numeric: tabular-nums }
+.wrap { width: min(94%, 1280px); margin: auto }
+header { background: #1b2a41; color: #f8e3bf }
+.bar, .summary, .legend, .counts, .metrics, .motion { display: flex; align-items: center; gap: 12px }
+header .bar { min-height: 74px; padding: 10px 0; flex-wrap: wrap }
+header svg { width: 36px; color: #1b2a41 }
+header strong { font-size: 23px; letter-spacing: -1px }
+h1, h2, h3, h4, p { margin: 0 }
+h1 { margin-right: auto; padding-left: 16px; border-left: 1px solid #d0aca3; font-size: 16px; font-weight: 500; color: #3a475c }
+h2 { font-size: 23px; line-height: 1.25; margin: 10px 0 4px; letter-spacing: -.5px }
+h3 { font: 600 19px ui-monospace, monospace }
+h4, .legend, .id, .path, #subtitle, #hint, .counts, .metrics, .health { color: #3a475c; font-size: 13px; font-weight: 450 }
+p, h2, .status, kbd, .id, #clock, li { overflow-wrap: anywhere }
+button, summary, input { cursor: pointer; font: inherit; accent-color: #1b2a41 }
+button { color: inherit; padding: 9px 14px; border-radius: 4px; background: #fbeee6; border: 0; font-weight: 600; font-size: 14px }
+button:hover { background: #fbeee6 }
+button:disabled { opacity: .4; cursor: default }
+#open, #play { color: #fff; background: #1b2a41 }
+#open:hover, #play:hover { background: #1b2a41 }
+:focus-visible { outline: 3px solid #1b2a41; outline-offset: 3px }
+.summary, .legend { justify-content: space-between; flex-wrap: wrap }
+.summary { padding: 27px 0 21px }
+#source,.status { font-weight: 650 }
+#mode { padding-left: 10px; color: #3a475c; font-size: 14px }
+.warn, #source.warn, .status.warn, .loss.warn, #lost.warn { color: #9c1c2e }
+.summary > div, .legend > span { min-width: 0 }
+.counts div { min-width: 90px; padding: 0 15px; border-left: 1px solid #d0aca3 }
+.counts b { display: block; font-size: 26px; font-weight: 550; color: #1b2a41 }
+#controls, article, aside { background: #fffaf3; border: 1px solid #d0aca3; border-radius: 4px }
+#controls { padding: 10px 15px }
+#seek { flex: 1; min-width: 64px }
+#event { font-size: 13px; color: #1b2a41 }
+#problem, aside { margin-top: 16px; color: #9c1c2e }
+.legend { margin: 14px 0; font-size: 13px }
+#devices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(520px,100%),1fr)); gap: 16px }
+article, aside { min-width: 0; padding: 20px }
+article .bar { flex-wrap: wrap; gap: 8px }
+.status { margin-left: auto }
+.path { margin: 5px 0 18px }
+.metrics { padding: 15px 0; border-block: 1px solid #d0aca3; margin-bottom: 15px; flex-wrap: wrap }
+.metrics div { flex: 1 0 90px }
+.metrics b, .motion b { display: block; color: #1b2a41; font-size: 18px; font-weight: 550; overflow-wrap: anywhere }
+.input section { display: grid; grid-template-columns: 113px minmax(0,1fr); align-items: center; gap: 6px; margin-bottom: 10px }
+.keys,.buttons { display: flex; flex-wrap: wrap; gap: 6px; min-height: 32px; align-items: center; color: #3a475c }
+kbd { font: 600 14px Arial, "Liberation Sans", sans-serif; padding: 4px 10px; color: #fff; background: #1b2a41; border-radius: 6px; box-shadow: 0 2px #1b2a41 }
+.buttons kbd { background: #1b2a41; box-shadow: 0 2px #1b2a41 }
+.motion { margin: 16px 0 10px; gap: 6px }
+.motion div { border-radius: 4px; background: #fbeee6; color: #3a475c; padding: 7px 12px; flex: 1; min-width: 0; font-size: 13px }
+.motion b { font-size: 17px }
+summary { color: #1b2a41; font-weight: 550; padding: 10px 0 0 }
+.table { overflow-x: auto; padding-top: 5px }
+table { border-collapse: collapse; width: 100%; text-align: left; font-size: 13px }
+th,td { border-bottom: 1px solid #d0aca3; padding: 8px 8px 8px 0; white-space: nowrap }
+th { color: #3a475c; font-weight: 500 }
+#hint { margin: 18px 0 40px }
+@media (max-width: 650px) {
+  .counts { gap: 0; flex-wrap: wrap }
+  .counts div { padding: 0 12px; min-width: 72px }
+  .counts div:first-child { border: none; padding-left: 0 }
+  header .bar, #controls .bar { gap: 8px }
+  h1 { font-size: 14px; padding-left: 9px }
+  header svg { width: 28px }
+  article { padding: 14px }
+  #controls .bar { flex-wrap: wrap }
+  #event { width: 100% }
+  .input section { grid-template-columns: 104px minmax(0,1fr) }
+}
+
+/* The bar of the play page */
+header strong { font: italic 700 23px/1.2 "ITC Avant Garde Gothic", "URW Gothic", "Century Gothic", Futura, "Trebuchet MS", sans-serif; color: #ee93a6; letter-spacing: 0 }
+header h1 { color: #f8e3bf; border-color: #5b6a80 }
+header svg { color: #ee93a6 }
+header button:not(#load, #open) { color: #f8e3bf; background: none }
+header button:not(#load, #open):hover { background: #33465f }
+header :is(#load, #open), header :is(#load, #open):hover { color: #1b2a41; background: #f8e3bf }
+header #load svg { color: #1b2a41 }
+header :focus-visible { outline-color: #f8e3bf }
+h2 { font-family: "ITC Avant Garde Gothic", "URW Gothic", "Century Gothic", Futura, "Trebuchet MS", sans-serif }

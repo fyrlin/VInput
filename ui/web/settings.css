@@ -1,0 +1,214 @@
+/* Copyright (C) 2026 fyrlin
+   SPDX-License-Identifier: GPL-3.0-or-later */
+#settingsToggle { margin-right: 6px }
+#settings { max-width: 1120px; color-scheme: light }
+.settingsTitle h2 { font-size: 27px; letter-spacing: -1px }
+.demoBadge { padding: 4px 10px; background: #fbeee6; color: #1b2a41; border-radius: 6px; margin-left: 14px; font-size: 13px }
+.note, #state, #status { color: #3a475c; font-size: 14px }
+.settingsIntro { flex-wrap: wrap; justify-content: space-between; margin: 6px 0 24px }
+.note { margin: 8px 0 }
+#reload, #example { margin-left: 10px }
+#examples { font-size: 14px; color: #3a475c }
+#settings input:disabled { opacity: 1; cursor: default }
+#remote { width: 100% }
+#keyboardLayout {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; margin-bottom: 20px; padding: 14px 18px;
+  background: #fffaf3; border: 1px solid #d0aca3; border-radius: 4px;
+}
+.layoutCopy { margin: 4px 14px 4px 0 }
+#layoutHint { color: #3a475c; margin: 3px 0 0; font-size: 14px }
+#layoutChoices { display: flex; flex: 1; max-width: 470px }
+#layoutChoices button {
+  position: relative; flex: 1; padding: 10px 12px 10px 38px; height: auto;
+  display: block; text-align: left; background: #fffaf3; border: 1px solid #d0aca3;
+}
+#layoutChoices button + button { margin-left: 10px }
+#layoutChoices button::before {
+  content: ""; position: absolute; top: 50%; left: 13px; margin-top: -7px;
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid #1b2a41;
+}
+#layoutChoices [aria-pressed=true] { border-color: #1b2a41; background: #fbeee6; color: #1b2a41 }
+#layoutChoices [aria-pressed=true]::before { background: #1b2a41; border-color: #1b2a41; box-shadow: inset 0 0 0 2px #d0aca3 }
+#layoutChoices small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: #3a475c }
+.settingsLayout { display: flex; align-items: flex-start }
+.pages { width: 23%; padding-right: 20px; position: sticky; top: 16px }
+.pages button { width: 100%; justify-content: flex-start; margin: 0 0 6px; padding: 0 16px; height: 46px; font-size: 15px }
+.pages [aria-pressed=true] { background: #fbeee6; color: #1b2a41 }
+#editor, #capture section { background: #fffaf3; border: 1px solid #d0aca3; border-radius: 4px; padding: 0 24px }
+#editor { flex: 1; min-width: 0 }
+#editor > .bar { min-height: 70px }
+#settings input, #settings select {
+  background: #fffaf3; border: 1px solid #d0aca3; border-radius: 7px; color: #1b2a41;
+  font: inherit; padding: 8px; height: 40px; accent-color: #1b2a41;
+}
+#settings select { min-width: 154px; cursor: pointer }
+#settings input[type=number] { width: 125px; text-align: right }
+#settings input[type=checkbox] { width: 22px; height: 22px; margin: 8px 0; cursor: pointer }
+#settings input:invalid { border-color: #9c1c2e }
+.setting { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid #d0aca3; min-height: 64px }
+.setting label { margin-right: 10px }
+.setting small { display: block; color: #3a475c; font-size: 12px; margin-top: 2px }
+.slots { display: flex; flex-wrap: wrap; justify-content: flex-end }
+.slots button { margin: 2px 0 2px 6px; background: #fbeee6; border-color: #d0aca3; min-width: 44px }
+.slots button:hover { border-color: #1b2a41 }
+.slots button.add { color: #1b2a41; border-style: dashed; background: transparent; font-size: 20px }
+.slots button.empty { font-size: 14px }
+.settingsFooter { position: sticky; bottom: 0; background: #f5e1d8; padding: 14px 0; margin-top: 20px; border-top: 1px solid #d0aca3 }
+.settingsFooter button { margin-left: 7px }
+.settingsFooter .bar { flex-wrap: wrap; justify-content: flex-end }
+#restore, #discard { color: #3a475c }
+#apply, #save, #choose { padding: 0 20px; background: #fbeee6 }
+#save, #choose { background: #1b2a41; color: #fff }
+#issues { max-height: 110px; overflow: auto; font-size: 14px }
+#issues div { margin-bottom: 10px; padding: 10px 14px; border-radius: 8px }
+#issues .warning { color: #9c1c2e; background: #fbeee6 }
+#issues .error { color: #9c1c2e; background: #fbeee6 }
+#capture { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; background: rgba(8,6,14,.82); display: flex; justify-content: center; align-items: center }
+#capture section { width: 92%; max-width: 450px; padding: 24px; max-height: 95%; overflow: auto }
+#capture p { color: #3a475c }
+#target { padding: 28px 8px; border: 1px dashed #1b2a41; background: #fbeee6; color: #1b2a41; text-align: center; font-weight: 600; border-radius: 4px }
+#capture .bar { margin-top: 14px; flex-wrap: wrap }
+#capture #remote { margin: 0 0 14px }
+#keyChoice { flex: 1; margin-right: 10px }
+#captureError, #remove { color: #9c1c2e }
+#captureError:not(:empty) { margin-top: 15px }
+#settings :focus { scroll-margin: 80px 0 210px }
+@media (max-width: 800px) {
+  #keyboardLayout { padding: 12px; display: block }
+  .layoutCopy { margin: 0 0 10px }
+  #layoutChoices { max-width: none }
+  #layoutChoices button { padding: 9px 5px 9px 26px; white-space: normal }
+  #layoutChoices button::before { left: 6px }
+  #layoutChoices small { font-size: 12px }
+  .settingsLayout { display: block }
+  .pages { position: static; width: 100%; padding: 0; display: flex; margin-bottom: 10px }
+  .pages button { width: auto; flex: 1; padding: 4px; justify-content: center; font-size: 13px }
+  #editor { padding: 0 14px }
+  .settingsTitle h2 { font-size: 22px }
+  #state, #status { width: 100%; margin-top: 6px }
+  .settingsTitle { flex-wrap: wrap }
+  #status { margin: 0 0 7px }
+  .settingsFooter .end { display: none }
+  .settingsFooter button, #apply, #save { padding: 0 6px; font-size: 12px; margin: 0; flex: 1; height: 40px }
+  .settingsFooter { padding: 8px 0 }
+  #settings select { min-width: 110px; font-size: 14px }
+  .setting { flex-wrap: wrap; font-size: 14px }
+  .setting label { flex: 1 }
+  .slots { max-width: 66% }
+  header .bar { flex-wrap: wrap; height: auto; min-height: 64px; padding: 8px 0 }
+  #settingsToggle { font-size: 12px; padding: 0 4px; margin: 0 }
+}
+
+#editor > .bar { flex-wrap: wrap; padding: 10px 0 }
+#scopeInfo { padding: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center }
+#scopeHint { margin: 0 12px 0 0; color: #3a475c; font-size: 13px; flex: 1 1 260px }
+#resetOptions { display: flex; flex-wrap: wrap }
+#resetOptions button, .resetOne {
+  color: #1b2a41; font-size: 13px; padding: 4px 8px; height: auto; min-height: 32px;
+}
+.custom { display: inline-block; font-size: 12px; color: #1b2a41; margin-right: 4px }
+.slots .gesture small { color: #1b2a41; margin: 0 7px 0 0 }
+.slots .gesture { max-width: 100% }
+.slots button { height: auto; min-height: 40px; max-width: 100% }
+.gestureFields { display: flex; flex-wrap: wrap; margin: 0 -6px }
+.gestureFields label { flex: 1 1 130px; margin: 4px 6px; font-size: 13px; color: #3a475c }
+#settings .gestureFields select { display: block; width: 100%; margin-top: 5px; font-size: 15px; min-width: 0 }
+#triggerHint { font-size: 13px; margin: 10px 0 18px }
+#picker select { flex: 1; margin-right: 10px }
+#capture .bar { justify-content: space-between }
+@media (max-width: 800px) {
+  .pages { flex-wrap: wrap }
+  .pages button { flex: 1 0 32%; height: auto; min-height: 40px; white-space: normal }
+  #settings #profile { min-width: 0; max-width: 60% }
+  #scopeHint { margin-bottom: 5px }
+  .setting > span { min-width: 0; overflow-wrap: anywhere }
+  .slots { max-width: 100%; margin-left: auto }
+  .slots button { padding: 5px 7px }
+  #capture section { padding: 16px }
+  #capture .bar { margin-top: 10px }
+  #target { padding: 17px 6px }
+  #captureHint { font-size: 13px }
+  #settings #keyChoice { min-width: 0 }
+}
+
+#live {
+  margin-top: 20px; padding: 14px 18px; border: 1px solid #d0aca3;
+  border-radius: 4px; background: #fffaf3; color: #1b2a41;
+}
+#live .bar { flex-wrap: wrap; gap: 6px 20px }
+#connection { font-size: 15px; letter-spacing: 0; color: #1b2a41 }
+#connection::before {
+  content: ""; display: inline-block; margin-right: 8px; border-radius: 50%;
+  width: 9px; height: 9px; background: currentColor;
+}
+#connection[data-status=connected] { color: #1b2a41 }
+#liveSource { background: #fbeee6; color: #1b2a41; padding: 3px 9px; border-radius: 6px; font-size: 13px; font-weight: 650 }
+#liveSource[data-kind="game"] { color: #1b2a41; background: #fbeee6 }
+#replay.noContext { display: none }
+#liveMode { font-size: 14px; color: #1b2a41 }
+#liveContextNote { margin-top: 9px; color: #9c1c2e; font-size: 14px; overflow-wrap: anywhere }
+#liveFocus, #liveDevices { font-size: 14px; color: #3a475c }
+#liveDevices { margin-top: 9px; overflow-wrap: anywhere }
+#live.editing { max-width: 1120px }
+#settings[inert] { opacity: .7 }
+
+/* Calibration helpers share the ordinary draft fields and validation. */
+#editor .mouseHint { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #1b2a41 }
+.aimPicker {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 12px; margin: 0 0 14px; background: #fffaf3; border: 1px solid #d0aca3;
+  border-radius: 4px; padding: 14px 16px;
+}
+.aimPicker label { font-weight: 650 }
+#aimStatus { margin: 4px 0 0; color: #3a475c; font-size: 14px }
+#aimStatus.native { color: #1b2a41 }
+#aimUnavailable { color: #9c1c2e }
+#settings .aimPicker select { max-width: 100% }
+@media (min-width: 760px) {
+  .mouseHint ~ .setting { min-height: 50px; padding: 4px 0 }
+}
+#editor .otherMouse { margin: 22px 0 12px; font-size: 16px }
+#stickTools { font-size: 14px; color: #3a475c; line-height: 1.5 }
+#stickTools p { margin: 0 0 12px }
+.stickSetup { padding: 8px 14px; border: 1px solid #1b2a41; border-radius: 4px }
+.stickPanel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0 }
+.stickPanel h3, .stickPanel figcaption, #calibration summary {
+  margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #1b2a41;
+}
+.stickPanel figure { margin: 0; min-width: 0 }
+.stickPanel svg { display: block; width: 100%; max-height: 130px; color: #3a475c }
+.stickPanel path { fill: none; stroke-width: 2.5 }
+.stickPanel .grid { stroke: #d0aca3; stroke-width: 1 }
+#lookLine { stroke: #1b2a41 }
+#aimLine { stroke: #1b2a41 }
+#curveLegend { display: flex; gap: 20px; justify-content: center; font-size: 13px }
+#curveLegend span::before {
+  content: ""; display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle;
+  border-top: 2px solid #1b2a41;
+}
+#curveLegend span + span::before { border-top: 2px dashed #1b2a41 }
+#stickTools #curveNote { font-size: 12px; color: #3a475c; margin: 6px 0 0 }
+#framePresets, .turns { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end }
+#framePresets button, #useTurn { background: #fbeee6; border-color: #d0aca3 }
+#framePresets button { height: auto; display: block; padding: 8px 4px; min-width: 68px; flex: 1 }
+#framePresets button[aria-pressed=true] { border-color: #1b2a41; background: #fbeee6; color: #1b2a41 }
+#framePresets button:disabled[aria-pressed=true] { opacity: 1 }
+#framePresets small { display: block; font-weight: 400; margin-top: 3px }
+#calibration { border: 1px solid #d0aca3; padding: 12px 16px; border-radius: 4px; margin: 0 0 20px }
+#calibration summary { cursor: pointer; margin: 0; color: #1b2a41 }
+#calibration p { margin-top: 10px }
+#calibration label { flex: 1 1 100px; font-size: 13px }
+#settings #calibration input, #settings #calibration select {
+  display: block; width: 100%; margin-top: 4px; min-width: 0; text-align: left; font-size: 15px;
+}
+#turnResult { display: block; margin-top: 10px; font-variant-numeric: tabular-nums }
+#stick_aimPage { white-space: normal; text-align: left; height: auto; min-height: 46px }
+#settings input[type=number]:disabled { color: #3a475c }
+@media (max-width: 800px) {
+  #stick_aimPage { text-align: center }
+}
+@media (max-width: 620px) {
+  .stickPanel { grid-template-columns: 1fr }
+  #useTurn { flex: 1 0 100% }
+}

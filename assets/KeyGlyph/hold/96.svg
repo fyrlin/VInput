@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="164" viewBox="-9 -9 114 82" fill="none">
+  <!-- Copyright (C) 2026 fyrlin
+       SPDX-License-Identifier: GPL-3.0-or-later -->
+  <path d="M48 -5 H84 a17 17 0 0 1 17 17 V52 a17 17 0 0 1 -17 17 H12 a17 17 0 0 1 -17 -17 V12 a17 17 0 0 1 17 -17 Z" stroke="#291d31" stroke-width="7"/>
+  <path d="M48 -5 H84 a17 17 0 0 1 17 17 V52 a17 17 0 0 1 -17 17 H12 a17 17 0 0 1 -17 -17 V12 a17 17 0 0 1 17 -17 Z" class="progress" pathLength="100" stroke="#ffb5d5" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="0"/>
+</svg>

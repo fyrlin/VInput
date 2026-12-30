@@ -1,0 +1,10 @@
+{
+  "note": "Two replies share the id of the request. The event is the player pressing a mouse button.",
+  "file": "default",
+  "exchange": [
+    {"request": {"api": 2, "id": 8, "op": "capture_start", "revision": 0}},
+    {"reply": {"id": 8, "ok": true, "waiting": true}},
+    {"event": "down Mouse4"},
+    {"reply": {"id": 8, "ok": true, "waiting": false, "result": "captured", "key": "Mouse4"}}
+  ]
+}

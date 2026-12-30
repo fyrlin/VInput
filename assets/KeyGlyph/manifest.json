@@ -1,0 +1,746 @@
+{
+  "version": "0.4",
+  "states": [
+    "idle",
+    "pressed"
+  ],
+  "hold_padding_px": 18,
+  "icons": {
+    "A": {
+      "label": "A",
+      "png": "png/A.png",
+      "svg": "svg/A.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "B": {
+      "label": "B",
+      "png": "png/B.png",
+      "svg": "svg/B.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "C": {
+      "label": "C",
+      "png": "png/C.png",
+      "svg": "svg/C.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "D": {
+      "label": "D",
+      "png": "png/D.png",
+      "svg": "svg/D.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "E": {
+      "label": "E",
+      "png": "png/E.png",
+      "svg": "svg/E.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "F": {
+      "label": "F",
+      "png": "png/F.png",
+      "svg": "svg/F.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "G": {
+      "label": "G",
+      "png": "png/G.png",
+      "svg": "svg/G.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "H": {
+      "label": "H",
+      "png": "png/H.png",
+      "svg": "svg/H.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "I": {
+      "label": "I",
+      "png": "png/I.png",
+      "svg": "svg/I.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "J": {
+      "label": "J",
+      "png": "png/J.png",
+      "svg": "svg/J.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "K": {
+      "label": "K",
+      "png": "png/K.png",
+      "svg": "svg/K.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "L": {
+      "label": "L",
+      "png": "png/L.png",
+      "svg": "svg/L.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "M": {
+      "label": "M",
+      "png": "png/M.png",
+      "svg": "svg/M.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "N": {
+      "label": "N",
+      "png": "png/N.png",
+      "svg": "svg/N.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "O": {
+      "label": "O",
+      "png": "png/O.png",
+      "svg": "svg/O.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "P": {
+      "label": "P",
+      "png": "png/P.png",
+      "svg": "svg/P.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "Q": {
+      "label": "Q",
+      "png": "png/Q.png",
+      "svg": "svg/Q.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "R": {
+      "label": "R",
+      "png": "png/R.png",
+      "svg": "svg/R.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "S": {
+      "label": "S",
+      "png": "png/S.png",
+      "svg": "svg/S.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "T": {
+      "label": "T",
+      "png": "png/T.png",
+      "svg": "svg/T.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "U": {
+      "label": "U",
+      "png": "png/U.png",
+      "svg": "svg/U.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "V": {
+      "label": "V",
+      "png": "png/V.png",
+      "svg": "svg/V.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "W": {
+      "label": "W",
+      "png": "png/W.png",
+      "svg": "svg/W.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "X": {
+      "label": "X",
+      "png": "png/X.png",
+      "svg": "svg/X.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "Y": {
+      "label": "Y",
+      "png": "png/Y.png",
+      "svg": "svg/Y.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "Z": {
+      "label": "Z",
+      "png": "png/Z.png",
+      "svg": "svg/Z.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_0": {
+      "label": "0",
+      "png": "png/digit_0.png",
+      "svg": "svg/digit_0.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_1": {
+      "label": "1",
+      "png": "png/digit_1.png",
+      "svg": "svg/digit_1.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_2": {
+      "label": "2",
+      "png": "png/digit_2.png",
+      "svg": "svg/digit_2.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_3": {
+      "label": "3",
+      "png": "png/digit_3.png",
+      "svg": "svg/digit_3.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_4": {
+      "label": "4",
+      "png": "png/digit_4.png",
+      "svg": "svg/digit_4.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_5": {
+      "label": "5",
+      "png": "png/digit_5.png",
+      "svg": "svg/digit_5.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_6": {
+      "label": "6",
+      "png": "png/digit_6.png",
+      "svg": "svg/digit_6.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_7": {
+      "label": "7",
+      "png": "png/digit_7.png",
+      "svg": "svg/digit_7.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_8": {
+      "label": "8",
+      "png": "png/digit_8.png",
+      "svg": "svg/digit_8.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "digit_9": {
+      "label": "9",
+      "png": "png/digit_9.png",
+      "svg": "svg/digit_9.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "numpad_4": {
+      "label": "Num 4",
+      "png": "png/numpad_4.png",
+      "svg": "svg/numpad_4.svg",
+      "width": 192,
+      "height": 128,
+      "hold": "hold/96.svg"
+    },
+    "numpad_5": {
+      "label": "Num 5",
+      "png": "png/numpad_5.png",
+      "svg": "svg/numpad_5.svg",
+      "width": 192,
+      "height": 128,
+      "hold": "hold/96.svg"
+    },
+    "numpad_6": {
+      "label": "Num 6",
+      "png": "png/numpad_6.png",
+      "svg": "svg/numpad_6.svg",
+      "width": 192,
+      "height": 128,
+      "hold": "hold/96.svg"
+    },
+    "numpad_7": {
+      "label": "Num 7",
+      "png": "png/numpad_7.png",
+      "svg": "svg/numpad_7.svg",
+      "width": 192,
+      "height": 128,
+      "hold": "hold/96.svg"
+    },
+    "numpad_8": {
+      "label": "Num 8",
+      "png": "png/numpad_8.png",
+      "svg": "svg/numpad_8.svg",
+      "width": 192,
+      "height": 128,
+      "hold": "hold/96.svg"
+    },
+    "numpad_9": {
+      "label": "Num 9",
+      "png": "png/numpad_9.png",
+      "svg": "svg/numpad_9.svg",
+      "width": 192,
+      "height": 128,
+      "hold": "hold/96.svg"
+    },
+    "F1": {
+      "label": "F1",
+      "png": "png/F1.png",
+      "svg": "svg/F1.svg",
+      "width": 140,
+      "height": 128,
+      "hold": "hold/70.svg"
+    },
+    "F2": {
+      "label": "F2",
+      "png": "png/F2.png",
+      "svg": "svg/F2.svg",
+      "width": 140,
+      "height": 128,
+      "hold": "hold/70.svg"
+    },
+    "F3": {
+      "label": "F3",
+      "png": "png/F3.png",
+      "svg": "svg/F3.svg",
+      "width": 140,
+      "height": 128,
+      "hold": "hold/70.svg"
+    },
+    "F4": {
+      "label": "F4",
+      "png": "png/F4.png",
+      "svg": "svg/F4.svg",
+      "width": 140,
+      "height": 128,
+      "hold": "hold/70.svg"
+    },
+    "F5": {
+      "label": "F5",
+      "png": "png/F5.png",
+      "svg": "svg/F5.svg",
+      "width": 140,
+      "height": 128,
+      "hold": "hold/70.svg"
+    },
+    "F6": {
+      "label": "F6",
+      "png": "png/F6.png",
+      "svg": "svg/F6.svg",
+      "width": 140,
+      "height": 128,
+      "hold": "hold/70.svg"
+    },
+    "F7": {
+      "label": "F7",
+      "png": "png/F7.png",
+      "svg": "svg/F7.svg",
+      "width": 140,
+      "height": 128,
+      "hold": "hold/70.svg"
+    },
+    "F8": {
+      "label": "F8",
+      "png": "png/F8.png",
+      "svg": "svg/F8.svg",
+      "width": 140,
+      "height": 128,
+      "hold": "hold/70.svg"
+    },
+    "F9": {
+      "label": "F9",
+      "png": "png/F9.png",
+      "svg": "svg/F9.svg",
+      "width": 140,
+      "height": 128,
+      "hold": "hold/70.svg"
+    },
+    "F10": {
+      "label": "F10",
+      "png": "png/F10.png",
+      "svg": "svg/F10.svg",
+      "width": 168,
+      "height": 128,
+      "hold": "hold/84.svg"
+    },
+    "F11": {
+      "label": "F11",
+      "png": "png/F11.png",
+      "svg": "svg/F11.svg",
+      "width": 168,
+      "height": 128,
+      "hold": "hold/84.svg"
+    },
+    "F12": {
+      "label": "F12",
+      "png": "png/F12.png",
+      "svg": "svg/F12.svg",
+      "width": 168,
+      "height": 128,
+      "hold": "hold/84.svg"
+    },
+    "esc": {
+      "label": "ESC",
+      "png": "png/esc.png",
+      "svg": "svg/esc.svg",
+      "width": 168,
+      "height": 128,
+      "hold": "hold/84.svg"
+    },
+    "tab": {
+      "label": "TAB",
+      "png": "png/tab.png",
+      "svg": "svg/tab.svg",
+      "width": 160,
+      "height": 128,
+      "hold": "hold/80.svg"
+    },
+    "shift": {
+      "label": "SHIFT",
+      "png": "png/shift.png",
+      "svg": "svg/shift.svg",
+      "width": 156,
+      "height": 128,
+      "hold": "hold/78.svg"
+    },
+    "ctrl": {
+      "label": "CTRL",
+      "png": "png/ctrl.png",
+      "svg": "svg/ctrl.svg",
+      "width": 200,
+      "height": 128,
+      "hold": "hold/100.svg"
+    },
+    "alt": {
+      "label": "ALT",
+      "png": "png/alt.png",
+      "svg": "svg/alt.svg",
+      "width": 168,
+      "height": 128,
+      "hold": "hold/84.svg"
+    },
+    "enter": {
+      "label": "ENTER",
+      "png": "png/enter.png",
+      "svg": "svg/enter.svg",
+      "width": 172,
+      "height": 128,
+      "hold": "hold/86.svg"
+    },
+    "backspace": {
+      "label": "BKSP",
+      "png": "png/backspace.png",
+      "svg": "svg/backspace.svg",
+      "width": 172,
+      "height": 128,
+      "hold": "hold/86.svg"
+    },
+    "caps": {
+      "label": "CAPS",
+      "png": "png/caps.png",
+      "svg": "svg/caps.svg",
+      "width": 156,
+      "height": 128,
+      "hold": "hold/78.svg"
+    },
+    "insert": {
+      "label": "INS",
+      "png": "png/insert.png",
+      "svg": "svg/insert.svg",
+      "width": 168,
+      "height": 128,
+      "hold": "hold/84.svg"
+    },
+    "delete": {
+      "label": "DEL",
+      "png": "png/delete.png",
+      "svg": "svg/delete.svg",
+      "width": 168,
+      "height": 128,
+      "hold": "hold/84.svg"
+    },
+    "home": {
+      "label": "HOME",
+      "png": "png/home.png",
+      "svg": "svg/home.svg",
+      "width": 216,
+      "height": 128,
+      "hold": "hold/108.svg"
+    },
+    "end": {
+      "label": "END",
+      "png": "png/end.png",
+      "svg": "svg/end.svg",
+      "width": 168,
+      "height": 128,
+      "hold": "hold/84.svg"
+    },
+    "page_up": {
+      "label": "PG UP",
+      "png": "png/page_up.png",
+      "svg": "svg/page_up.svg",
+      "width": 220,
+      "height": 128,
+      "hold": "hold/110.svg"
+    },
+    "page_down": {
+      "label": "PG DN",
+      "png": "png/page_down.png",
+      "svg": "svg/page_down.svg",
+      "width": 220,
+      "height": 128,
+      "hold": "hold/110.svg"
+    },
+    "super": {
+      "label": "SUPER",
+      "png": "png/super.png",
+      "svg": "svg/super.svg",
+      "width": 228,
+      "height": 128,
+      "hold": "hold/114.svg"
+    },
+    "minus": {
+      "label": "\u2212",
+      "png": "png/minus.png",
+      "svg": "svg/minus.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "plus": {
+      "label": "+",
+      "png": "png/plus.png",
+      "svg": "svg/plus.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "comma": {
+      "label": ",",
+      "png": "png/comma.png",
+      "svg": "svg/comma.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "period": {
+      "label": ".",
+      "png": "png/period.png",
+      "svg": "svg/period.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "slash": {
+      "label": "/",
+      "png": "png/slash.png",
+      "svg": "svg/slash.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "backslash": {
+      "label": "\\",
+      "png": "png/backslash.png",
+      "svg": "svg/backslash.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "semicolon": {
+      "label": ";",
+      "png": "png/semicolon.png",
+      "svg": "svg/semicolon.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "apostrophe": {
+      "label": "'",
+      "png": "png/apostrophe.png",
+      "svg": "svg/apostrophe.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "bracket_left": {
+      "label": "[",
+      "png": "png/bracket_left.png",
+      "svg": "svg/bracket_left.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "bracket_right": {
+      "label": "]",
+      "png": "png/bracket_right.png",
+      "svg": "svg/bracket_right.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "grave": {
+      "label": "`",
+      "png": "png/grave.png",
+      "svg": "svg/grave.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "space": {
+      "label": "space",
+      "png": "png/space.png",
+      "svg": "svg/space.svg",
+      "width": 240,
+      "height": 128,
+      "hold": "hold/120.svg"
+    },
+    "arrow_up": {
+      "label": "arrow_up",
+      "png": "png/arrow_up.png",
+      "svg": "svg/arrow_up.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "arrow_down": {
+      "label": "arrow_down",
+      "png": "png/arrow_down.png",
+      "svg": "svg/arrow_down.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "arrow_left": {
+      "label": "arrow_left",
+      "png": "png/arrow_left.png",
+      "svg": "svg/arrow_left.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "arrow_right": {
+      "label": "arrow_right",
+      "png": "png/arrow_right.png",
+      "svg": "svg/arrow_right.svg",
+      "width": 128,
+      "height": 128,
+      "hold": "hold/64.svg"
+    },
+    "mouse_left": {
+      "label": "mouse_left",
+      "png": "png/mouse_left.png",
+      "svg": "svg/mouse_left.svg",
+      "width": 104,
+      "height": 128,
+      "hold": "hold/52.svg"
+    },
+    "mouse_right": {
+      "label": "mouse_right",
+      "png": "png/mouse_right.png",
+      "svg": "svg/mouse_right.svg",
+      "width": 104,
+      "height": 128,
+      "hold": "hold/52.svg"
+    },
+    "mouse_middle": {
+      "label": "mouse_middle",
+      "png": "png/mouse_middle.png",
+      "svg": "svg/mouse_middle.svg",
+      "width": 104,
+      "height": 128,
+      "hold": "hold/52.svg"
+    },
+    "mouse_wheel_up": {
+      "label": "mouse_wheel_up",
+      "png": "png/mouse_wheel_up.png",
+      "svg": "svg/mouse_wheel_up.svg",
+      "width": 104,
+      "height": 128,
+      "hold": "hold/52.svg"
+    },
+    "mouse_wheel_down": {
+      "label": "mouse_wheel_down",
+      "png": "png/mouse_wheel_down.png",
+      "svg": "svg/mouse_wheel_down.svg",
+      "width": 104,
+      "height": 128,
+      "hold": "hold/52.svg"
+    },
+    "mouse_side_1": {
+      "label": "mouse_side_1",
+      "png": "png/mouse_side_1.png",
+      "svg": "svg/mouse_side_1.svg",
+      "width": 104,
+      "height": 128,
+      "hold": "hold/52.svg"
+    },
+    "mouse_side_2": {
+      "label": "mouse_side_2",
+      "png": "png/mouse_side_2.png",
+      "svg": "svg/mouse_side_2.svg",
+      "width": 104,
+      "height": 128,
+      "hold": "hold/52.svg"
+    }
+  }
+}

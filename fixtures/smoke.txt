@@ -1,0 +1,20 @@
+# A replay of input events; deliberately independent of any game binary.
+down W
+down D
+mouse 18 -5
+frame
+up W
+up D
+down LMB
+frame
+context menu
+frame
+up LMB
+mouse 500 300
+down LMB
+frame
+up LMB
+controller
+frame
+blur
+frame

@@ -1,0 +1,494 @@
+<!doctype html>
+<!-- Copyright (C) 2026 fyrlin
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Controller check · VInput</title>
+  <style>
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body { font: 15px/1.45 "Helvetica Neue",Arial,"Liberation Sans",sans-serif; color: #1b2a41; background: #f5e1d8; margin: 0 }
+    main, .wrap { max-width: 1230px; margin: auto; width: 94% }
+    main { padding: 26px 0 42px }
+    h1, h2, p { margin: 0 }
+    .bar, header, .actions, .intro, .fields, .toolbar, .brand { display: flex; gap: 12px; align-items: center; flex-wrap: wrap }
+    .bar, .intro, .toolbar { justify-content: space-between }
+    header { color: #f8e3bf; background: #1b2a41; padding: 11px 0 }
+    .brand { font: italic 700 21px/1.2 "ITC Avant Garde Gothic", "URW Gothic", "Century Gothic", Futura, "Trebuchet MS", sans-serif; color: #ee93a6; gap: 8px }
+    .brand svg { width: 32px; color: #ee93a6 }
+    .brand span { font: 14px Arial, "Liberation Sans", sans-serif; margin-left: 9px; padding-left: 16px; border-left: 1px solid #5b6a80; color: #f8e3bf;  }
+    .actions { gap: 7px }
+    input, select, textarea, button { font: inherit; color: inherit; border: 1px solid #d0aca3; background: white; border-radius: 7px; padding: 8px 11px }
+    select, button { cursor: pointer; font-size: 14px; font-weight: 630 }
+    header button { color: #f8e3bf; background: none; border-color: #f8e3bf; padding-inline: 14px }
+    button:hover { filter: brightness(1.13) }
+    header #export { color: #1b2a41; background: #f8e3bf }
+    :focus-visible { outline: 3px solid #3a475c; outline-offset: 2px }
+    header :focus-visible { outline-color: #f8e3bf }
+    h1 { font-size: 31px; letter-spacing: -1px; line-height: 1.15 }
+    .intro p { color: #3a475c; margin-top: 6px }
+    .intro b { color: #1b2a41 }
+    #saved { color: #3a475c; font-size: 13px; font-weight: 570 }
+    #saved.warn, #error { color: #9c1c2e; font-weight: 650 }
+    #error { background: #fffaf3; padding: 10px 12px; border-radius: 6px; margin-top: 14px }
+    .fields { margin: 21px 0; align-items: end; gap: 15px }
+    .fields label { flex: 1 1 160px; min-width: 0 }
+    .fields label:last-child { flex-grow: 2 }
+    label { color: #3a475c; font-weight: 630; font-size: 13px }
+    .fields input { display: block; margin-top: 5px; width: 100%; color: #1b2a41; font-size: 15px; font-weight: 460 }
+    .guide { margin-bottom: 20px }
+    .guide p + p { margin-top: 5px }
+    .toolbar { margin: 0 0 12px }
+    .toolbar label { display: flex; align-items: center; gap: 9px }
+    #progress { color: #3a475c; font-size: 14px; font-variant-numeric: tabular-nums }
+    table { border-spacing: 0; table-layout: fixed; width: 100%; background: #fff; border: 1px solid #d0aca3; border-radius: 10px }
+    th, td { padding: 14px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere }
+    thead th { position: sticky; top: 0; border-bottom: 1px solid #d0aca3; font-size: 13px; font-weight: 640; background: #fbeee6; z-index: 1 }
+    thead th:first-child { width: 12%; border-top-left-radius: 9px }
+    thead th:nth-child(2) { width: 30% }
+    thead th:last-child { border-top-right-radius: 9px }
+    th:first-child { padding-left: 16px }
+    tbody tr + tr > * { border-top: 1px solid #d0aca3 }
+    tbody tr:focus-within { background: #fffaf3 }
+    tbody th { font-size: 16px; line-height: 1.25 }
+    .place, .note { display: block; font-size: 13px; font-weight: 460; color: #3a475c; margin-top: 4px }
+    details { margin-top: 6px; font-size: 13px; font-weight: 450; color: #3a475c }
+    summary { cursor: pointer; font-weight: 630; color: #3a475c }
+    details ul { list-style: none; padding: 0; margin: 0 }
+    details li { border-top: 1px solid #d0aca3; padding: 7px 0 }
+    .state { display: inline-block; font-size: 12px; font-weight: 580; color: #3a475c; border-radius: 5px; padding: 3px 7px; margin-top: 9px; background: #fbeee6 }
+    .state.done { color: #1b2a41; background: #9fd8cc }
+    td label, .printed, #paper { display: none }
+    td { font-size: 14px; font-weight: 560 }
+    textarea { display: block; resize: vertical; font-weight: 430; width: 100%; min-height: 82px; height: 100%; line-height: 1.45; padding: 7px }
+    footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 17px 0; font-size: 14px; color: #3a475c }
+    dialog { max-width: min(94%,440px); border: none; border-radius: 12px; padding: 25px; color: inherit }
+    dialog::backdrop { background: #1717167d }
+    dialog p { margin: 12px 0 20px; overflow-wrap: anywhere }
+    dialog .actions { justify-content: end }
+    #replace { color: #fff; background: #1b2a41 }
+    @media screen and (max-width: 860px) {
+      main { padding-top: 18px }
+      .fields { gap: 8px }
+      .fields label { flex-basis: 135px }
+      .fields label:last-child { flex-basis: 100% }
+      thead { display: none }
+      table, tbody, td label { display: block }
+      table { background: none; border: none }
+      tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 13px; background: white; border: 1px solid #d3d0c8; border-radius: 8px; padding: 13px }
+      tbody tr + tr > * { border: none }
+      th:first-child, td { padding: 0 }
+      tr > :nth-child(-n+3) { grid-column: 1 / -1 }
+      tbody th { display: flex; align-items: center; gap: 8px }
+      .place, .state { margin: 0 }
+      .state { margin-left: auto }
+      td label { margin-bottom: 4px }
+      textarea { min-height: 60px; height: auto }
+      .actions { gap: 5px }
+      header button { padding: 7px 9px; font-size: 13px }
+      select { min-width: 0; max-width: 74vw }
+    }
+    @page { margin: 10mm; size: portrait }
+    @media print {
+      body { background: white; color: black; font: 8pt/1.18 "Helvetica Neue",Arial,"Liberation Sans",sans-serif }
+      main { width: 100%; margin: 0; padding: 0 }
+      header, footer, .research, details, textarea, .fields input, .toolbar label, #saved, #error, dialog { display: none }
+      #paper, .printed { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 460 }
+      .intro { display: block }
+      h1 { font-size: 15pt; letter-spacing: -.4pt }
+      .fields { margin: 2mm 0; gap: 3mm }
+      .fields label, .fields label:last-child { flex: 1 1 0; font-size: 8pt; border-bottom: 1px solid #888 }
+      .printed { min-height: 4mm; margin-top: 1mm }
+      .guide { padding: 0; margin: 0 0 2mm; background: none; border: 0 }
+      .guide p + p { margin-top: .5mm }
+      .toolbar { margin-bottom: 1mm }
+      #progress { font-size: inherit }
+      table { border: 0; border-collapse: collapse }
+      thead th { position: static; background: white; font-size: 7.7pt }
+      thead th:first-child { width: 11% }
+      thead th:nth-child(2) { width: 35% }
+      tr { break-inside: avoid }
+      tbody tr { height: 13mm }
+      th, td, th:first-child, tbody tr + tr > *, thead th { border: .5pt solid #aaa; padding: .8mm 1mm; vertical-align: middle }
+      tbody th { font-size: 8pt }
+      .state, .state.done { display: block; padding: 0; margin-top: .5mm; color: #333; font-size: 6.5pt; background: none }
+      td { font-size: 7.5pt }
+      .place, .note { font-size: 7pt; color: #303030; margin-top: .5mm }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 42 36" aria-hidden="true">
+        <path d="M7 25l12 7q2 1 4 0l12-7M8 20l11 6q2 1 4 0l11-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M3 13Q1 12 3 10L19 2Q21 1 23 2L39 10Q41 12 39 13L23 22Z" fill="currentColor"/>
+        <path d="M12 12l8-5 3 1-4 3 9-1 3 2-9 1 1 4-4-1v-3l-4 1Z" fill="#1b2a41"/>
+      </svg>
+      <b>VInput</b><span>Offline worksheet</span>
+    </div>
+    <div class="actions">
+      <button id="print">Print</button>
+      <button id="import">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="export">Export JSON</button>
+    </div>
+  </div>
+</header>
+<main>
+  <noscript>Enable JavaScript in this browser to open the offline worksheet.</noscript>
+  <div class="intro">
+    <div>
+      <h1>Controller check</h1>
+      <p><b>Back up your saves first.</b> Use your own controller in the unmodified game. Close the USB diagnostic.</p>
+    </div>
+    <span id="saved" role="status"></span>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <section class="fields" aria-label="Session">
+    <label>Game version<input id="version" value="01.002.001" list="versions" maxlength="24" required autocomplete="off"><span class="printed"></span></label>
+    <label>Date<input id="date" type="date" required autocomplete="off"><span class="printed"></span></label>
+    <label>Control preset<input id="preset" maxlength="80" placeholder="As shown in the game" autocomplete="off"><span class="printed"></span></label>
+  </section>
+  <datalist id="versions"><option value="01.002.001"><option value="01.003.001"></datalist>
+  <aside class="guide">
+    <p><b>L1 first.</b> Tap once, reset to the same starting state, then hold and release. Note when the prompt changes.</p>
+    <p>For the weapon wheel, note the stick and how to confirm or cancel. Use + for buttons held together. Include the action, vehicle and seat where relevant. Leave untried fields blank. Write “no change” if nothing happened.</p>
+    <p class="research">Open <b>Evidence</b> for candidates and conflicting reports. The research is untested on this build. Enter only your own observations.</p>
+  </aside>
+  <div class="toolbar">
+    <label>Checks<select id="group"></select></label><b id="paper"></b>
+    <span id="progress"></span>
+  </div>
+  <table aria-label="Controller observations">
+    <thead><tr><th>Situation</th><th>What to do and note</th><th>Button / stick</th><th>Tap</th><th>Hold / release</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <footer>
+    <p>Export all groups as JSON to share your observations. Opening a copy at a different path starts a separate draft.</p>
+    <button id="new">New sheet</button>
+  </footer>
+</main>
+<dialog id="confirm" aria-labelledby="question">
+  <h2 id="question">Replace this draft?</h2>
+  <p id="detail"></p>
+  <div class="actions"><button id="cancel" autofocus>Cancel</button><button id="replace">Replace draft</button></div>
+</dialog>
+<script id="checks" type="application/json">
+[
+  {"id": "C1", "context": "vehicle", "where": "Car", "task": "Park as the driver. Tap L1, then try a hold.", "note": "Vehicle, seat, starting weapon and release effect.", "group": "First pass", "evidence": ["owner_reported · owner-session · Tap Tab to draw or holster. Check aim after drawing, and release the wheel with and without a selection.", "researched · research-C1 · Normal car driver only. A drawn weapon may aim automatically. Use the right stick. L2 is the brake, so there is no separate aim button established here.", "researched · research-C1 · inventory → L1. Hold for the wheel, select and release.", "researched · research-C1 · draw_weapon → L1. Tap to draw. Tap again to holster.", "owner_reported · owner-report · L1 tap and hold differed in a vehicle. Build, seat and exact outcomes were not recorded."]},
+  {"id": "F3", "context": "gameplay", "where": "On foot", "task": "Repeat L1 on foot by an item. Try pickup and holster.", "note": "Prompt, item, wheel stick and release effect.", "group": "First pass", "evidence": ["owner_reported · owner-session · Tap Tab for general pickup for now. Hold Tab for the weapon wheel. A pickup prompt may require a different controller button depending on the item.", "researched · research-F3 · Ordinary loot often uses Triangle. A dropped gun can show L1. Test both near a vehicle, and whether holding L1 also picks up the gun.", "researched · research-PC · The two TrueKeys PC profiles handle interaction differently. Neither establishes the console control.", "researched · research-F3 · pick_up → L1. Tap only at a dropped gun prompt. Ordinary loot can require Triangle. Do not generalize.", "researched · research-F3 · inventory → L1. Hold for the wheel, point the right stick and release to select.", "researched · research-F3 · holster → L1. Tap away from a pickup prompt. May redraw."]},
+  {"id": "S1", "context": "gameplay", "where": "On foot", "task": "With the wheel closed, try next and previous weapon.", "note": "Button for each, skipped items or wheel only.", "group": "First pass", "evidence": ["unknown · unobserved · No direct next or previous weapon button established. A PC scroll binding cannot settle this.", "assumed · workbench · The old R2 wheel equip guess conflicts with selection on release. Observe cancel and release without moving the stick.", "researched · research-controls · Triangle may swap weapons while aiming. This is separate from direct next or previous weapon controls.", "researched · research-wheel · weapon_wheel/wheel_next_item → R2. Another gun in the same slot. Which of L2 and R2 is next is not stated.", "researched · research-wheel · weapon_wheel/wheel_previous_item → L2. Another gun in the same slot. Which of L2 and R2 is next is not stated.", "researched · research-wheel · weapon_wheel/wheel_equip → Cross. Only with the weapon wheel open.", "owner_reported · owner-session · weapon_wheel/wheel_pills → Square. Healing item. Only with the weapon wheel open.", "owner_reported · owner-session · weapon_wheel/wheel_adrenaline → Triangle. Healing item. Only with the weapon wheel open.", "owner_reported · owner-session · weapon_wheel/wheel_next_view → R1. Only with the weapon wheel open. A guide calls it the Items tab.", "owner_reported · owner-session · weapon_wheel/wheel_drop → Circle. Only with the weapon wheel open. The in-game effect still needs a check.", "assumed · wheel-direction · weapon_wheel/wheel_tray_left → D-pad left", "assumed · wheel-direction · weapon_wheel/wheel_tray_right → D-pad right", "assumed · wheel-direction · weapon_wheel/wheel_variant_up → D-pad up", "assumed · wheel-direction · weapon_wheel/wheel_variant_down → D-pad down", "unknown · unobserved · 4 unmapped."]},
+  {"id": "S1", "context": "vehicle", "where": "Car", "task": "With the wheel closed, try next and previous weapon.", "note": "Button for each, skipped items or wheel only.", "group": "First pass", "evidence": ["unknown · unobserved · No direct next or previous weapon button established. A PC scroll binding cannot settle this.", "assumed · workbench · The old R2 wheel equip guess conflicts with selection on release. Observe cancel and release without moving the stick.", "owner_reported · owner-session · weapon_wheel/wheel_equip → Cross. On the page of items, such as the helmet. Only with the weapon wheel open.", "owner_reported · owner-session · weapon_wheel/wheel_pills → Square. Healing item. Only with the weapon wheel open.", "owner_reported · owner-session · weapon_wheel/wheel_adrenaline → Triangle. Healing item. Only with the weapon wheel open.", "owner_reported · owner-session · weapon_wheel/wheel_next_view → R1. Only with the weapon wheel open. A guide calls it the Items tab.", "owner_reported · owner-session · weapon_wheel/wheel_drop → Circle. Only with the weapon wheel open. The in-game effect still needs a check.", "assumed · wheel-direction · weapon_wheel/wheel_tray_left → D-pad left", "assumed · wheel-direction · weapon_wheel/wheel_tray_right → D-pad right", "assumed · wheel-direction · weapon_wheel/wheel_variant_up → D-pad up", "assumed · wheel-direction · weapon_wheel/wheel_variant_down → D-pad down", "unknown · unobserved · 6 unmapped."]},
+  {"id": "S1", "context": "motorcycle", "where": "Motorcycle", "task": "With the wheel closed, try next and previous weapon.", "note": "Button for each, skipped items or wheel only.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · weapon_wheel/wheel_equip → Cross", "assumed · scheme-projection · weapon_wheel/wheel_pills → Square", "assumed · scheme-projection · weapon_wheel/wheel_adrenaline → Triangle", "assumed · scheme-projection · weapon_wheel/wheel_next_view → R1", "assumed · scheme-projection · weapon_wheel/wheel_drop → Circle", "assumed · wheel-direction · weapon_wheel/wheel_tray_left → D-pad left", "assumed · wheel-direction · weapon_wheel/wheel_tray_right → D-pad right", "assumed · wheel-direction · weapon_wheel/wheel_variant_up → D-pad up", "assumed · wheel-direction · weapon_wheel/wheel_variant_down → D-pad down", "unknown · unobserved · 6 unmapped."]},
+  {"id": "S1", "context": "boat", "where": "Boat", "task": "With the wheel closed, try next and previous weapon.", "note": "Button for each, skipped items or wheel only.", "group": "Other vehicles", "evidence": ["assumed · workbench · weapon_wheel/wheel_equip → R2", "assumed · wheel-direction · weapon_wheel/wheel_tray_left → D-pad left", "assumed · wheel-direction · weapon_wheel/wheel_tray_right → D-pad right", "assumed · wheel-direction · weapon_wheel/wheel_variant_up → D-pad up", "assumed · wheel-direction · weapon_wheel/wheel_variant_down → D-pad down", "unknown · unobserved · 10 unmapped."]},
+  {"id": "S1", "context": "bicycle", "where": "Bicycle", "task": "With the wheel closed, try next and previous weapon.", "note": "Button for each, skipped items or wheel only.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · weapon_wheel/wheel_equip → Cross", "assumed · scheme-projection · weapon_wheel/wheel_pills → Square", "assumed · scheme-projection · weapon_wheel/wheel_adrenaline → Triangle", "assumed · scheme-projection · weapon_wheel/wheel_next_view → R1", "assumed · scheme-projection · weapon_wheel/wheel_drop → Circle", "assumed · wheel-direction · weapon_wheel/wheel_tray_left → D-pad left", "assumed · wheel-direction · weapon_wheel/wheel_tray_right → D-pad right", "assumed · wheel-direction · weapon_wheel/wheel_variant_up → D-pad up", "assumed · wheel-direction · weapon_wheel/wheel_variant_down → D-pad down", "unknown · unobserved · 6 unmapped."]},
+  {"id": "S1", "context": "passenger", "where": "Passenger", "task": "With the wheel closed, try next and previous weapon.", "note": "Button for each, skipped items or wheel only.", "group": "Other vehicles", "evidence": ["assumed · workbench · weapon_wheel/wheel_equip → R2", "assumed · wheel-direction · weapon_wheel/wheel_tray_left → D-pad left", "assumed · wheel-direction · weapon_wheel/wheel_tray_right → D-pad right", "assumed · wheel-direction · weapon_wheel/wheel_variant_up → D-pad up", "assumed · wheel-direction · weapon_wheel/wheel_variant_down → D-pad down", "unknown · unobserved · 10 unmapped."]},
+  {"id": "S1", "context": "helicopter", "where": "Helicopter", "task": "With the wheel closed, try next and previous weapon.", "note": "Button for each, skipped items or wheel only.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · weapon_wheel/wheel_equip → Cross", "assumed · scheme-projection · weapon_wheel/wheel_pills → Square", "assumed · scheme-projection · weapon_wheel/wheel_adrenaline → Triangle", "assumed · scheme-projection · weapon_wheel/wheel_next_view → R1", "assumed · scheme-projection · weapon_wheel/wheel_drop → Circle", "assumed · wheel-direction · weapon_wheel/wheel_tray_left → D-pad left", "assumed · wheel-direction · weapon_wheel/wheel_tray_right → D-pad right", "assumed · wheel-direction · weapon_wheel/wheel_variant_up → D-pad up", "assumed · wheel-direction · weapon_wheel/wheel_variant_down → D-pad down", "unknown · unobserved · 6 unmapped."]},
+  {"id": "S1", "context": "plane", "where": "Plane", "task": "With the wheel closed, try next and previous weapon.", "note": "Button for each, skipped items or wheel only.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · weapon_wheel/wheel_equip → Cross", "assumed · scheme-projection · weapon_wheel/wheel_pills → Square", "assumed · scheme-projection · weapon_wheel/wheel_adrenaline → Triangle", "assumed · scheme-projection · weapon_wheel/wheel_next_view → R1", "assumed · scheme-projection · weapon_wheel/wheel_drop → Circle", "assumed · wheel-direction · weapon_wheel/wheel_tray_left → D-pad left", "assumed · wheel-direction · weapon_wheel/wheel_tray_right → D-pad right", "assumed · wheel-direction · weapon_wheel/wheel_variant_up → D-pad up", "assumed · wheel-direction · weapon_wheel/wheel_variant_down → D-pad down", "unknown · unobserved · 6 unmapped."]},
+  {"id": "C2", "context": "vehicle", "where": "Car", "task": "Start, steer both ways, brake and use the handbrake.", "note": "Stick, half and full pulls, reverse and combinations.", "group": "First pass", "evidence": ["researched · research-C2 · Preserve analog driving controls. No pressure curve measured.", "researched · research-C2 · accelerate → R2. Analog throttle.", "researched · research-C2 · brake → L2. Brake or reverse. Do not assign aim here.", "researched · research-C2 · steer_left → LeftStickLeft. Left stick.", "researched · research-C2 · steer_right → LeftStickRight. Left stick.", "researched · research-C2 · handbrake → Cross. Car only. Motorcycle button unknown."]},
+  {"id": "C3", "context": "vehicle", "where": "Car", "task": "Open radio. Step both ways, then close it.", "note": "Opener, stick, station buttons and release.", "group": "First pass", "evidence": ["owner_reported · owner-session · Hold Q for the radio and release to close. A tap of Q is R1, to eat and drink.", "researched · research-C3 · Highlight Radio with the right stick if needed. Confirm station directions and focus. A tap of Left may signal a turn.", "researched · research-C3 · radio_menu → D-pad left. Hold, then release to keep the selection.", "researched · research-C3 · radio/next_radio → R1. Radio focused. Direction pending confirmation.", "researched · research-C3 · radio/previous_radio → L1. Radio focused. Direction pending confirmation."]},
+  {"id": "C4", "context": "vehicle", "where": "Car", "task": "Stop, then try leaving the car.", "note": "Exit prompt and when you leave the seat.", "group": "First pass", "evidence": ["researched · research-C4 · A hold while moving may request a stop first. A double tap may leave the engine running. Verify only the normal exit here.", "researched · research-C4 · exit_vehicle → Triangle. Tap at a stop."]},
+  {"id": "F1", "context": "gameplay", "where": "On foot", "task": "Walk in four directions. Look both ways and up/down.", "note": "Stick for each, directions and inversion.", "group": "First pass", "evidence": ["researched · research-F1 · Right stick turns and tilts the camera. Check inversion separately.", "owner_reported · owner-play · 2026-12-26, 01.002.001. WASD movement and mouse camera worked. The mouse felt a little slow.", "researched · research-F1 · move_forward → LeftStickUp. Left stick movement.", "researched · research-F1 · move_left → LeftStickLeft. Left stick movement.", "researched · research-F1 · move_back → LeftStickDown. Left stick movement.", "researched · research-F1 · move_right → LeftStickRight. Left stick movement."]},
+  {"id": "F2", "context": "gameplay", "where": "On foot", "task": "Aim, fire, reload and take cover separately.", "note": "Half and full pulls, shared buttons and cues.", "group": "First pass", "evidence": ["owner_reported · owner-session · No special partial-trigger shot observed. Use full fire. Keep adjustable pressure for driving and minigames.", "researched · research-F2 · Square can have other uses at a prompt. Reports on partial pulls differ. No measured trigger thresholds.", "owner_reported · owner-play · 2026-12-26, 01.002.001. Aiming worked. Firing, reloading and cover were not confirmed by this report.", "researched · research-F2 · reload → Square. Tap with room in the magazine and no competing prompt.", "researched · research-F2 · take_cover → R1. Tap for cover.", "researched · research-F2 · fire → R2. Fire with a weapon.", "researched · research-F2 · aim → L2. Hold with a weapon."]},
+  {"id": "F4", "context": "gameplay", "where": "On foot", "task": "Use an object, then try entering a car.", "note": "Both prompts. Compare with pickup in F3.", "group": "First pass", "evidence": ["owner_reported · owner-session · E stays for other interactions. Compare a dropped gun, cash and a prompt beside a vehicle.", "researched · research-F4 · Unarmed L2 can focus on a person. Triangle is shared, so record the actual prompt and competing actions.", "researched · research-F4 · interact → Triangle. Object prompt. Can compete with pickup and entry.", "researched · research-F4 · enter_vehicle → Triangle. Entry prompt. Check nearby objects."]},
+  {"id": "F5", "context": "gameplay", "where": "On foot", "task": "Open phone, map and pause separately from play.", "note": "Button for each, touchpad press or swipe.", "group": "First pass", "evidence": ["researched · research-F5 · phone → D-pad up. Tap. A hold may differ.", "researched · research-F5 · map → Touchpad. Press to open.", "researched · research-F5 · pause → Options. Press to pause."]},
+  {"id": "P2", "context": "menu", "where": "Menu", "task": "Navigate, select, go back and switch tabs.", "note": "D-pad or stick, repeat and both tab buttons.", "group": "First pass", "evidence": ["assumed · menu-convention · select → Cross", "assumed · menu-convention · back → Circle", "assumed · menu-convention · nav_up → D-pad up", "assumed · menu-convention · nav_left → D-pad left", "assumed · menu-convention · nav_down → D-pad down", "assumed · menu-convention · nav_right → D-pad right", "owner_reported · owner-session · tab_left → L1. Switch tabs in the menu.", "owner_reported · owner-session · tab_right → R1. Switch tabs in the menu.", "assumed · menu-convention · sub_tab_left → L2", "assumed · menu-convention · sub_tab_right → R2", "owner_reported · owner-session · menu_option → Square. Photo Studio in the pause menu shows Square.", "assumed · menu-convention · menu_extra → Triangle", "researched · research-map · map_recentre → L3. The pause menu opens on the map.", "researched · research-map · map_flat_view → R3. The pause menu opens on the map.", "unknown · unobserved · 3 unmapped."]},
+  {"id": "P3", "context": "map", "where": "Map", "task": "Pan, zoom both ways, set a waypoint and leave.", "note": "Map stick, drag modifier, zoom and back.", "group": "First pass", "evidence": ["researched · research-map · map → Circle. Close the map. Whether the touchpad closes it too is unknown.", "researched · research-map · select → Cross. Set the destination under the ring.", "researched · research-map · back → Circle. Close the map.", "assumed · menu-convention · nav_up → D-pad up", "assumed · menu-convention · nav_left → D-pad left", "assumed · menu-convention · nav_down → D-pad down", "assumed · menu-convention · nav_right → D-pad right", "researched · research-map · tab_left → L1. Map, Brief and Progress.", "researched · research-map · tab_right → R1. Map, Brief and Progress.", "researched · research-map · pan_up → LeftStickUp. Moves the map under a ring in the middle.", "researched · research-map · pan_left → LeftStickLeft. Moves the map under a ring in the middle.", "researched · research-map · pan_down → LeftStickDown. Moves the map under a ring in the middle.", "researched · research-map · pan_right → LeftStickRight. Moves the map under a ring in the middle.", "researched · research-map · zoom_in → R2. One source only.", "researched · research-map · zoom_out → L2. One source only.", "researched · research-map · set_waypoint → Cross. Set the destination under the ring.", "researched · research-map · map_marker → Square. Add a marker, without a route.", "researched · research-map · map_recentre → L3. One source only.", "researched · research-map · map_flat_view → R3. Flat or 3D. The owner's map shows R3.", "unknown · unobserved · 2 unmapped."]},
+  {"id": "P1", "context": "phone", "where": "Phone", "task": "Navigate, select, scroll both ways and close.", "note": "Buttons, repeat and movement with phone up.", "group": "First pass", "evidence": ["assumed · menu-convention · select → Cross", "assumed · menu-convention · back → Circle", "assumed · menu-convention · nav_up → D-pad up", "assumed · menu-convention · nav_left → D-pad left", "assumed · menu-convention · nav_down → D-pad down", "assumed · menu-convention · nav_right → D-pad right", "unknown · unobserved · 7 unmapped."]},
+  {"id": "F6", "context": "gameplay", "where": "On foot", "task": "Try sprint, slow movement, crouch, jump and rest.", "note": "Direction, repeated taps and movement speed.", "group": "Everyday follow-up", "evidence": ["researched · research-controls · sprint → L3. Click to run, then click again to sprint. Releasing Shift may not stop it.", "researched · research-controls · crouch → Circle. Crouch on foot.", "researched · research-controls · jump → Cross. Jump on foot.", "assumed · xbox · rest → Circle", "unknown · unobserved · 1 unmapped."]},
+  {"id": "F7", "context": "gameplay", "where": "On foot", "task": "While aiming, check sights, shoulder and zoom.", "note": "Held aim control and each additional button.", "group": "Everyday follow-up", "evidence": ["researched · research-scheme · aiming/aim_down_sight → R3. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · aiming/switch_shoulder → D-pad left. On the game's own page for this situation. Not pressed yet to see it.", "unknown · unobserved · 2 unmapped."]},
+  {"id": "F8", "context": "gameplay", "where": "On foot", "task": "Try melee. With no gun, distinguish punch from grab.", "note": "Weapon state, prompt and control for each action.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · no_gun/grab → R2", "unknown · unobserved · 2 unmapped."]},
+  {"id": "F9", "context": "gameplay", "where": "On foot", "task": "Try a conversation, ping and quick use.", "note": "Prompt text, available choices and modifiers.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · quick_use → D-pad right", "assumed · xbox · ping → R3", "assumed · xbox · reply_negative → Square", "unknown · unobserved · 1 unmapped."]},
+  {"id": "C5", "context": "vehicle", "where": "Car", "task": "Check aim and fire from the driver's seat.", "note": "Seat, weapon, trigger depth and any modifiers.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · The earlier Xbox grouping suggested R2 for fire. It conflicts with R1 in the driver research. Check the normal car separately from passengers and mounted weapons.", "researched · research-C1 · The driver uses R1 to fire. R2 accelerates and L2 brakes or reverses. Confirm with a weapon drawn.", "researched · research-C1 · fire → R1. Normal car driver with weapon drawn. Conflicts with earlier R2 assumption.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "C6", "context": "vehicle", "where": "Car", "task": "With radio closed, can a button change stations directly?", "note": "Next and previous buttons with the radio closed.", "group": "Everyday follow-up", "evidence": ["unknown · unobserved · 2 unmapped."]},
+  {"id": "C7", "context": "vehicle", "where": "Car", "task": "Try horn, lights, signals, duck, boost and melee where available. Compare Circle with the phone open and closed.", "note": "Vehicle, buttons, combinations and unavailable prompts.", "group": "Everyday follow-up", "evidence": ["owner_reported · owner-session · close_phone → Circle. Close the phone as the driver of a car. With the phone closed, Circle also controls headlights.", "owner_reported · owner-session · consume → R1. Food and drink at the wheel. With a weapon drawn R1 shoots.", "researched · research-controls · horn → L3. Normal car horn.", "researched · research-controls · headlights → Circle. Tap. A hold can duck.", "researched · research-controls · duck → Circle. Hold. A tap can change the lights.", "researched · research-melee · vehicle_melee → Square. Hits with the car door. Reload is not established.", "researched · research-scheme · indicator_left → D-pad left. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · indicator_right → D-pad right. On the game's own page for this situation. Not pressed yet to see it.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "F10", "context": "gameplay", "where": "On foot", "task": "Can the radio open on foot? Check station selection inside it.", "note": "Opener, station buttons, selection stick and close.", "group": "Everyday follow-up", "evidence": ["researched · research-radio · radio_menu → D-pad left. Held, with headphones.", "researched · research-radio · radio/next_radio → R1. Radio open. Direction pending confirmation.", "researched · research-radio · radio/previous_radio → L1. Radio open. Direction pending confirmation."]},
+  {"id": "D1", "context": "gameplay", "where": "On foot", "task": "Check camera switch, look behind, radar, an incoming call and each D-pad direction.", "note": "Record each direction separately, including any view change or phone prompt.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · radar → D-pad down", "assumed · xbox · change_camera → Square", "researched · research-controls · look_behind → R3. Look behind on foot.", "assumed · direct-pad · pad_up → D-pad up. Sends the D-pad button itself.", "assumed · direct-pad · pad_down → D-pad down. Sends the D-pad button itself.", "assumed · direct-pad · pad_left → D-pad left. Sends the D-pad button itself.", "assumed · direct-pad · pad_right → D-pad right. Sends the D-pad button itself.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D1", "context": "vehicle", "where": "Car", "task": "Check camera switch, look behind, radar, an incoming call and each D-pad direction.", "note": "Record each direction separately, including any view change or phone prompt.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · radar → D-pad down", "assumed · xbox · change_camera → Square", "assumed · foot-projection · look_behind → R3", "assumed · direct-pad · pad_up → D-pad up. Sends the D-pad button itself.", "assumed · direct-pad · pad_down → D-pad down. Sends the D-pad button itself.", "assumed · direct-pad · pad_left → D-pad left. Sends the D-pad button itself.", "assumed · direct-pad · pad_right → D-pad right. Sends the D-pad button itself.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D1", "context": "motorcycle", "where": "Motorcycle", "task": "Check camera switch, look behind, radar, an incoming call and each D-pad direction.", "note": "Record each direction separately, including any view change or phone prompt.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · radar → D-pad down", "assumed · xbox · change_camera → Square", "assumed · scheme-projection · look_behind → R3", "assumed · direct-pad · pad_up → D-pad up. Sends the D-pad button itself.", "assumed · direct-pad · pad_down → D-pad down. Sends the D-pad button itself.", "assumed · direct-pad · pad_left → D-pad left. Sends the D-pad button itself.", "assumed · direct-pad · pad_right → D-pad right. Sends the D-pad button itself.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D1", "context": "boat", "where": "Boat", "task": "Check camera switch, look behind, radar, an incoming call and each D-pad direction.", "note": "Record each direction separately, including any view change or phone prompt.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · radar → D-pad down", "assumed · xbox · change_camera → Square", "assumed · xbox · look_behind → R3", "assumed · direct-pad · pad_up → D-pad up. Sends the D-pad button itself.", "assumed · direct-pad · pad_down → D-pad down. Sends the D-pad button itself.", "assumed · direct-pad · pad_left → D-pad left. Sends the D-pad button itself.", "assumed · direct-pad · pad_right → D-pad right. Sends the D-pad button itself.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D1", "context": "bicycle", "where": "Bicycle", "task": "Check camera switch, look behind, radar, an incoming call and each D-pad direction.", "note": "Record each direction separately, including any view change or phone prompt.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · radar → D-pad down", "assumed · xbox · change_camera → Square", "researched · research-scheme · look_behind → R3. On the game's own page for this situation. Not pressed yet to see it.", "assumed · direct-pad · pad_up → D-pad up. Sends the D-pad button itself.", "assumed · direct-pad · pad_down → D-pad down. Sends the D-pad button itself.", "assumed · direct-pad · pad_left → D-pad left. Sends the D-pad button itself.", "assumed · direct-pad · pad_right → D-pad right. Sends the D-pad button itself.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D1", "context": "passenger", "where": "Passenger", "task": "Check camera switch, look behind, radar, an incoming call and each D-pad direction.", "note": "Record each direction separately, including any view change or phone prompt.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · radar → D-pad down", "assumed · xbox · change_camera → Square", "assumed · xbox · look_behind → R3", "assumed · direct-pad · pad_up → D-pad up. Sends the D-pad button itself.", "assumed · direct-pad · pad_down → D-pad down. Sends the D-pad button itself.", "assumed · direct-pad · pad_left → D-pad left. Sends the D-pad button itself.", "assumed · direct-pad · pad_right → D-pad right. Sends the D-pad button itself.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D1", "context": "helicopter", "where": "Helicopter", "task": "Check camera switch, look behind, radar, an incoming call and each D-pad direction.", "note": "Record each direction separately, including any view change or phone prompt.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · radar → D-pad down", "assumed · xbox · change_camera → Square", "researched · research-scheme · look_behind → R3. On the game's own page for this situation. Not pressed yet to see it.", "assumed · direct-pad · pad_up → D-pad up. Sends the D-pad button itself.", "assumed · direct-pad · pad_down → D-pad down. Sends the D-pad button itself.", "assumed · direct-pad · pad_left → D-pad left. Sends the D-pad button itself.", "assumed · direct-pad · pad_right → D-pad right. Sends the D-pad button itself.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D1", "context": "plane", "where": "Plane", "task": "Check camera switch, look behind, radar, an incoming call and each D-pad direction.", "note": "Record each direction separately, including any view change or phone prompt.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · radar → D-pad down", "assumed · xbox · change_camera → Square", "researched · research-scheme · look_behind → R3. On the game's own page for this situation. Not pressed yet to see it.", "assumed · direct-pad · pad_up → D-pad up. Sends the D-pad button itself.", "assumed · direct-pad · pad_down → D-pad down. Sends the D-pad button itself.", "assumed · direct-pad · pad_left → D-pad left. Sends the D-pad button itself.", "assumed · direct-pad · pad_right → D-pad right. Sends the D-pad button itself.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D2", "context": "vehicle", "where": "Car", "task": "Check opening phone, map and pause in this situation.", "note": "Seat, opener for each and any control shared with driving.", "group": "Everyday follow-up", "evidence": ["assumed · foot-projection · phone → D-pad up", "assumed · foot-projection · map → Touchpad", "assumed · foot-projection · pause → Options"]},
+  {"id": "D2", "context": "motorcycle", "where": "Motorcycle", "task": "Check opening phone, map and pause in this situation.", "note": "Seat, opener for each and any control shared with driving.", "group": "Everyday follow-up", "evidence": ["assumed · scheme-projection · phone → D-pad up", "assumed · scheme-projection · map → Touchpad", "assumed · scheme-projection · pause → Options"]},
+  {"id": "D2", "context": "boat", "where": "Boat", "task": "Check opening phone, map and pause in this situation.", "note": "Seat, opener for each and any control shared with driving.", "group": "Everyday follow-up", "evidence": ["unknown · unobserved · 3 unmapped."]},
+  {"id": "D2", "context": "bicycle", "where": "Bicycle", "task": "Check opening phone, map and pause in this situation.", "note": "Seat, opener for each and any control shared with driving.", "group": "Everyday follow-up", "evidence": ["researched · research-scheme · phone → D-pad up. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · map → Touchpad. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · pause → Options. On the game's own page for this situation. Not pressed yet to see it."]},
+  {"id": "D2", "context": "passenger", "where": "Passenger", "task": "Check opening phone, map and pause in this situation.", "note": "Seat, opener for each and any control shared with driving.", "group": "Everyday follow-up", "evidence": ["unknown · unobserved · 3 unmapped."]},
+  {"id": "D2", "context": "helicopter", "where": "Helicopter", "task": "Check opening phone, map and pause in this situation.", "note": "Seat, opener for each and any control shared with driving.", "group": "Everyday follow-up", "evidence": ["researched · research-scheme · phone → D-pad up. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · map → Touchpad. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · pause → Options. On the game's own page for this situation. Not pressed yet to see it."]},
+  {"id": "D2", "context": "plane", "where": "Plane", "task": "Check opening phone, map and pause in this situation.", "note": "Seat, opener for each and any control shared with driving.", "group": "Everyday follow-up", "evidence": ["researched · research-scheme · phone → D-pad up. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · map → Touchpad. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · pause → Options. On the game's own page for this situation. Not pressed yet to see it."]},
+  {"id": "D3", "context": "gameplay", "where": "On foot", "task": "Try focus mode. Record buttons pressed together.", "note": "Both buttons, order and when the effect ends.", "group": "Everyday follow-up", "evidence": ["researched · research-focus · focus_mode → L3 + R3. Both at once. Slowing down combat needs a gun aimed and comes with Down to Earth."]},
+  {"id": "D3", "context": "vehicle", "where": "Car", "task": "Try focus mode. Record buttons pressed together.", "note": "Both buttons, order and when the effect ends.", "group": "Everyday follow-up", "evidence": ["researched · research-focus · focus_mode → L3 + R3. One guide used it on a motorcycle. No report from a car."]},
+  {"id": "D3", "context": "motorcycle", "where": "Motorcycle", "task": "Try focus mode. Record buttons pressed together.", "note": "Both buttons, order and when the effect ends.", "group": "Everyday follow-up", "evidence": ["assumed · scheme-projection · focus_mode → L3 + R3"]},
+  {"id": "D3", "context": "boat", "where": "Boat", "task": "Try focus mode. Record buttons pressed together.", "note": "Both buttons, order and when the effect ends.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · focus_mode → L3 + R3"]},
+  {"id": "D4", "context": "vehicle", "where": "Car", "task": "Start a conversation and check both responses while talking.", "note": "Seat, opener, response buttons and release effect.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · talk → D-pad right", "assumed · xbox · talking/reply_negative → Square", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D4", "context": "motorcycle", "where": "Motorcycle", "task": "Start a conversation and check both responses while talking.", "note": "Seat, opener, response buttons and release effect.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · talk → D-pad right", "assumed · xbox · talking/reply_negative → Square", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D4", "context": "boat", "where": "Boat", "task": "Start a conversation and check both responses while talking.", "note": "Seat, opener, response buttons and release effect.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · talk → D-pad right", "assumed · xbox · talking/reply_negative → Square", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D4", "context": "passenger", "where": "Passenger", "task": "Start a conversation and check both responses while talking.", "note": "Seat, opener, response buttons and release effect.", "group": "Everyday follow-up", "evidence": ["assumed · xbox · talk → D-pad right", "assumed · xbox · talking/reply_negative → Square", "unknown · unobserved · 1 unmapped."]},
+  {"id": "D5", "context": "vehicle", "where": "Car", "task": "Check slow control and whether trigger pressure has its own prompt.", "note": "Trigger, pressure threshold and any second button.", "group": "Everyday follow-up", "evidence": ["unknown · unobserved · 2 unmapped."]},
+  {"id": "D5", "context": "motorcycle", "where": "Motorcycle", "task": "Check slow control and whether trigger pressure has its own prompt.", "note": "Trigger, pressure threshold and any second button.", "group": "Everyday follow-up", "evidence": ["unknown · unobserved · 2 unmapped."]},
+  {"id": "D5", "context": "boat", "where": "Boat", "task": "Check slow control and whether trigger pressure has its own prompt.", "note": "Trigger, pressure threshold and any second button.", "group": "Everyday follow-up", "evidence": ["unknown · unobserved · 2 unmapped."]},
+  {"id": "V1", "context": "motorcycle", "where": "Motorcycle", "task": "Repeat the L1 tap, hold and release comparison in each role reached. Record each outcome separately.", "note": "Vehicle, seat, starting state and all three outcomes.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · inventory → L1", "assumed · scheme-projection · draw_weapon → L1"]},
+  {"id": "V1", "context": "boat", "where": "Boat", "task": "Repeat the L1 tap, hold and release comparison in each role reached. Record each outcome separately.", "note": "Vehicle, seat, starting state and all three outcomes.", "group": "Other vehicles", "evidence": ["assumed · xbox · inventory → L1", "unknown · unobserved · 1 unmapped."]},
+  {"id": "V1", "context": "bicycle", "where": "Bicycle", "task": "Repeat the L1 tap, hold and release comparison in each role reached. Record each outcome separately.", "note": "Vehicle, seat, starting state and all three outcomes.", "group": "Other vehicles", "evidence": ["researched · research-scheme · inventory → L1. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · draw_weapon → L1. On the game's own page for this situation. Not pressed yet to see it."]},
+  {"id": "V1", "context": "passenger", "where": "Passenger", "task": "Repeat the L1 tap, hold and release comparison in each role reached. Record each outcome separately.", "note": "Vehicle, seat, starting state and all three outcomes.", "group": "Other vehicles", "evidence": ["assumed · xbox · inventory → L1", "unknown · unobserved · 1 unmapped."]},
+  {"id": "V2", "context": "motorcycle", "where": "Motorcycle", "task": "Check aiming, firing and exit in this role.", "note": "Seat, trigger pressure and exit prompt.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · fire → R1", "assumed · scheme-projection · exit_vehicle → Triangle", "unknown · unobserved · 1 unmapped."]},
+  {"id": "V2", "context": "boat", "where": "Boat", "task": "Check aiming, firing and exit in this role.", "note": "Seat, trigger pressure and exit prompt.", "group": "Other vehicles", "evidence": ["assumed · xbox · fire → R2", "unknown · unobserved · 2 unmapped."]},
+  {"id": "V2", "context": "bicycle", "where": "Bicycle", "task": "Check aiming, firing and exit in this role.", "note": "Seat, trigger pressure and exit prompt.", "group": "Other vehicles", "evidence": ["researched · research-scheme · fire → R1. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-cycle · exit_vehicle → Triangle. Dismount.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "V2", "context": "passenger", "where": "Passenger", "task": "Check aiming, firing and exit in this role.", "note": "Seat, trigger pressure and exit prompt.", "group": "Other vehicles", "evidence": ["assumed · xbox · fire → R2", "unknown · unobserved · 2 unmapped."]},
+  {"id": "V2", "context": "helicopter", "where": "Helicopter", "task": "Check aiming, firing and exit in this role.", "note": "Seat, trigger pressure and exit prompt.", "group": "Other vehicles", "evidence": ["researched · research-scheme · fire → R1. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · exit_vehicle → Triangle. On the game's own page for this situation. Not pressed yet to see it.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "V2", "context": "plane", "where": "Plane", "task": "Check aiming, firing and exit in this role.", "note": "Seat, trigger pressure and exit prompt.", "group": "Other vehicles", "evidence": ["researched · research-scheme · fire → R1. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · exit_vehicle → Triangle. On the game's own page for this situation. Not pressed yet to see it.", "unknown · unobserved · 1 unmapped."]},
+  {"id": "V3", "context": "motorcycle", "where": "Motorcycle", "task": "Start, turn both ways and brake.", "note": "Stick, directions, trigger depth and reverse.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · accelerate → R2", "assumed · scheme-projection · brake → L2", "assumed · scheme-projection · steer_left → LeftStickLeft", "assumed · scheme-projection · steer_right → LeftStickRight"]},
+  {"id": "V3", "context": "boat", "where": "Boat", "task": "Start, turn both ways and brake.", "note": "Stick, directions, trigger depth and reverse.", "group": "Other vehicles", "evidence": ["unknown · unobserved · 4 unmapped."]},
+  {"id": "V3", "context": "bicycle", "where": "Bicycle", "task": "Start, turn both ways and brake.", "note": "Stick, directions, trigger depth and reverse.", "group": "Other vehicles", "evidence": ["researched · research-cycle · accelerate → R2. Pedal.", "researched · research-scheme · brake → L2. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-steering · steer_left → LeftStickLeft. Left stick steering. Check lean separately.", "researched · research-steering · steer_right → LeftStickRight. Left stick steering. Check lean separately."]},
+  {"id": "V4", "context": "motorcycle", "where": "Motorcycle", "task": "Check horn and lights.", "note": "Which buttons work and whether lights cycle.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · horn → L3", "assumed · scheme-projection · headlights → Circle"]},
+  {"id": "V4", "context": "boat", "where": "Boat", "task": "Check horn and lights.", "note": "Which buttons work and whether lights cycle.", "group": "Other vehicles", "evidence": ["unknown · unobserved · 2 unmapped."]},
+  {"id": "V5", "context": "motorcycle", "where": "Motorcycle", "task": "Check signals, melee and handbrake.", "note": "Buttons, directions and any held modifier.", "group": "Other vehicles", "evidence": ["owner_verified · owner · The motorcycle handbrake works. The owner did not identify a controller button.", "assumed · scheme-projection · handbrake → Cross", "researched · research-melee · vehicle_melee → Square. Kicks whoever is beside. Reload is not established.", "assumed · scheme-projection · indicator_left → D-pad left", "assumed · scheme-projection · indicator_right → D-pad right"]},
+  {"id": "V6", "context": "motorcycle", "where": "Motorcycle", "task": "Lean both ways.", "note": "Stick or buttons and both directions.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · lean_forward → LeftStickUp", "assumed · scheme-projection · lean_back → LeftStickDown"]},
+  {"id": "V6", "context": "bicycle", "where": "Bicycle", "task": "Lean both ways.", "note": "Stick or buttons and both directions.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · lean_forward → LeftStickUp", "assumed · scheme-projection · lean_back → LeftStickDown"]},
+  {"id": "V7", "context": "boat", "where": "Boat", "task": "Distinguish a sharp turn from moving sideways.", "note": "Stick, modifier, direction and visible movement.", "group": "Other vehicles", "evidence": ["unknown · unobserved · 3 unmapped."]},
+  {"id": "V8", "context": "bicycle", "where": "Bicycle", "task": "Try the rear brake, bell, sprint, slow movement, hop and kick.", "note": "Each button, repeated presses and any shared controls.", "group": "Other vehicles", "evidence": ["researched · research-cycle · sprint → Cross. Sprint while cycling.", "researched · research-cycle · bicycle_hop → Circle. Bunny hop.", "researched · research-cycle · bicycle_bell → L3. Ring the bell.", "researched · research-melee · vehicle_melee → Square. Kicks whoever is beside. Reload is not established.", "unknown · unobserved · 2 unmapped."]},
+  {"id": "V9", "context": "passenger", "where": "Passenger", "task": "Try seat change, emergency stop and a positive response outside the talking layer.", "note": "Seat before and after, button and prompt.", "group": "Other vehicles", "evidence": ["unknown · unobserved · 3 unmapped."]},
+  {"id": "V10", "context": "motorcycle", "where": "Motorcycle", "task": "Check station changes with radio closed, then open it and try both directions again.", "note": "Seat, opener, station buttons, stick and release effect.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · radio_menu → D-pad left", "assumed · scheme-projection · radio/next_radio → R1", "assumed · scheme-projection · radio/previous_radio → L1", "unknown · unobserved · 2 unmapped."]},
+  {"id": "V10", "context": "boat", "where": "Boat", "task": "Check station changes with radio closed, then open it and try both directions again.", "note": "Seat, opener, station buttons, stick and release effect.", "group": "Other vehicles", "evidence": ["unknown · unobserved · 5 unmapped."]},
+  {"id": "V10", "context": "passenger", "where": "Passenger", "task": "Check station changes with radio closed, then open it and try both directions again.", "note": "Seat, opener, station buttons, stick and release effect.", "group": "Other vehicles", "evidence": ["unknown · unobserved · 5 unmapped."]},
+  {"id": "V10", "context": "helicopter", "where": "Helicopter", "task": "Check station changes with radio closed, then open it and try both directions again.", "note": "Seat, opener, station buttons, stick and release effect.", "group": "Other vehicles", "evidence": ["researched · research-scheme · radio_menu → D-pad left. On the game's own page for this situation. Not pressed yet to see it.", "assumed · scheme-projection · radio/next_radio → R1", "assumed · scheme-projection · radio/previous_radio → L1", "unknown · unobserved · 2 unmapped."]},
+  {"id": "V10", "context": "plane", "where": "Plane", "task": "Check station changes with radio closed, then open it and try both directions again.", "note": "Seat, opener, station buttons, stick and release effect.", "group": "Other vehicles", "evidence": ["researched · research-scheme · radio_menu → D-pad left. On the game's own page for this situation. Not pressed yet to see it.", "assumed · scheme-projection · radio/next_radio → R1", "assumed · scheme-projection · radio/previous_radio → L1", "unknown · unobserved · 2 unmapped."]},
+  {"id": "V11", "context": "helicopter", "where": "Helicopter", "task": "Check the wheel opener, including L1 tap and hold if present. Note other effects separately.", "note": "Vehicle, opener, stick, confirm and cancel.", "group": "Other vehicles", "evidence": ["researched · research-scheme · inventory → L1. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · draw_weapon → L1. On the game's own page for this situation. Not pressed yet to see it."]},
+  {"id": "V11", "context": "plane", "where": "Plane", "task": "Check the wheel opener, including L1 tap and hold if present. Note other effects separately.", "note": "Vehicle, opener, stick, confirm and cancel.", "group": "Other vehicles", "evidence": ["researched · research-scheme · inventory → L1. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · draw_weapon → L1. On the game's own page for this situation. Not pressed yet to see it."]},
+  {"id": "V12", "context": "motorcycle", "where": "Motorcycle", "task": "Close the open phone. Then press the same button without the phone.", "note": "Vehicle, button and its other effect.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · close_phone → Circle"]},
+  {"id": "V12", "context": "boat", "where": "Boat", "task": "Close the open phone. Then press the same button without the phone.", "note": "Vehicle, button and its other effect.", "group": "Other vehicles", "evidence": ["unknown · unobserved · 1 unmapped."]},
+  {"id": "V12", "context": "bicycle", "where": "Bicycle", "task": "Close the open phone. Then press the same button without the phone.", "note": "Vehicle, button and its other effect.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · close_phone → Circle"]},
+  {"id": "V12", "context": "helicopter", "where": "Helicopter", "task": "Close the open phone. Then press the same button without the phone.", "note": "Vehicle, button and its other effect.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · close_phone → Circle"]},
+  {"id": "V12", "context": "plane", "where": "Plane", "task": "Close the open phone. Then press the same button without the phone.", "note": "Vehicle, button and its other effect.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · close_phone → Circle"]},
+  {"id": "V13", "context": "motorcycle", "where": "Motorcycle", "task": "Eat or drink while riding.", "note": "Item, button and starting weapon.", "group": "Other vehicles", "evidence": ["assumed · scheme-projection · consume → R1"]},
+  {"id": "S2", "context": "gameplay", "where": "On foot", "task": "Check direct class selection, drop, quick throw and detonation prompts.", "note": "Weapon type, highlighted item and exact prompt.", "group": "Rare or specialised", "evidence": ["assumed · xbox · drop_weapon → D-pad down", "researched · research-F2 · quick_throw → R1. Hold while aiming. Check priority against cover.", "assumed · xbox · detonate → D-pad right", "unknown · unobserved · 6 unmapped."]},
+  {"id": "S3", "context": "gameplay", "where": "On foot", "task": "In radio, check power, episodes and category selection, then navigate categories.", "note": "Opener, category button, navigation and close.", "group": "Rare or specialised", "evidence": ["researched · research-radio · radio/radio_power → Cross. Radio open.", "researched · research-radio · radio/radio_episodes → Square. Only in the On Demand row.", "unknown · unobserved · 3 unmapped."]},
+  {"id": "S3", "context": "vehicle", "where": "Car", "task": "In radio, check power, episodes and category selection, then navigate categories.", "note": "Opener, category button, navigation and close.", "group": "Rare or specialised", "evidence": ["researched · research-C3 · radio/radio_power → Cross. Toggle inside Radio.", "researched · research-radio · radio/radio_episodes → Square. Only in the On Demand row.", "unknown · unobserved · 3 unmapped."]},
+  {"id": "S3", "context": "motorcycle", "where": "Motorcycle", "task": "In radio, check power, episodes and category selection, then navigate categories.", "note": "Opener, category button, navigation and close.", "group": "Rare or specialised", "evidence": ["assumed · scheme-projection · radio/radio_power → Cross", "assumed · scheme-projection · radio/radio_episodes → Square", "unknown · unobserved · 3 unmapped."]},
+  {"id": "S3", "context": "boat", "where": "Boat", "task": "In radio, check power, episodes and category selection, then navigate categories.", "note": "Opener, category button, navigation and close.", "group": "Rare or specialised", "evidence": ["unknown · unobserved · 5 unmapped."]},
+  {"id": "S3", "context": "passenger", "where": "Passenger", "task": "In radio, check power, episodes and category selection, then navigate categories.", "note": "Opener, category button, navigation and close.", "group": "Rare or specialised", "evidence": ["unknown · unobserved · 5 unmapped."]},
+  {"id": "S3", "context": "helicopter", "where": "Helicopter", "task": "In radio, check power, episodes and category selection, then navigate categories.", "note": "Opener, category button, navigation and close.", "group": "Rare or specialised", "evidence": ["assumed · scheme-projection · radio/radio_power → Cross", "assumed · scheme-projection · radio/radio_episodes → Square", "unknown · unobserved · 3 unmapped."]},
+  {"id": "S3", "context": "plane", "where": "Plane", "task": "In radio, check power, episodes and category selection, then navigate categories.", "note": "Opener, category button, navigation and close.", "group": "Rare or specialised", "evidence": ["assumed · scheme-projection · radio/radio_power → Cross", "assumed · scheme-projection · radio/radio_episodes → Square", "unknown · unobserved · 3 unmapped."]},
+  {"id": "S4", "context": "vehicle", "where": "Car", "task": "If a vehicle has a movable arm, raise and lower it.", "note": "Vehicle, both buttons or axis and release effect.", "group": "Rare or specialised", "evidence": ["unknown · unobserved · 2 unmapped."]},
+  {"id": "S5", "context": "helicopter", "where": "Helicopter", "task": "Check flight axes, targets, flight mode and gear if available.", "note": "Vehicle, axis directions, buttons and trigger depth.", "group": "Rare or specialised", "evidence": ["researched · research-scheme · throttle_up → R2. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · throttle_down → L2. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · yaw_left → Square. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · yaw_right → Circle. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · roll_left → LeftStickLeft. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · roll_right → LeftStickRight. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · pitch_up → LeftStickDown. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · pitch_down → LeftStickUp. On the game's own page for this situation. Not pressed yet to see it.", "assumed · scheme-projection · landing_gear → L3", "unknown · unobserved · 3 unmapped."]},
+  {"id": "S5", "context": "plane", "where": "Plane", "task": "Check flight axes, targets, flight mode and gear if available.", "note": "Vehicle, axis directions, buttons and trigger depth.", "group": "Rare or specialised", "evidence": ["researched · research-scheme · throttle_up → R2. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · throttle_down → L2. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · yaw_left → Square. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · yaw_right → Circle. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · roll_left → LeftStickLeft. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · roll_right → LeftStickRight. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · pitch_up → LeftStickDown. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · pitch_down → LeftStickUp. On the game's own page for this situation. Not pressed yet to see it.", "assumed · scheme-projection · landing_gear → L3", "unknown · unobserved · 3 unmapped."]},
+  {"id": "S6", "context": "parachute", "where": "Parachute", "task": "Check deployment, steering, brakes, detach and other prompts in flight.", "note": "Stage of flight, directions, buttons and trigger depth.", "group": "Rare or specialised", "evidence": ["researched · research-scheme · inventory → L1. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · fire → R1. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · holster → L1. On the game's own page for this situation. Not pressed yet to see it.", "assumed · xbox · change_camera → Square", "researched · research-scheme · look_behind → R3. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · phone → D-pad up. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · map → Touchpad. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · pause → Options. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · radio_menu → D-pad left. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · chute_forward → LeftStickUp. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · chute_back → LeftStickDown. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · chute_left → LeftStickLeft. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · chute_right → LeftStickRight. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · chute_deploy → Cross. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · chute_detach → Triangle. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · chute_brake_left → L2. On the game's own page for this situation. Not pressed yet to see it.", "researched · research-scheme · chute_brake_right → R2. On the game's own page for this situation. Not pressed yet to see it.", "assumed · direct-pad · pad_up → D-pad up. Sends the D-pad button itself.", "assumed · direct-pad · pad_down → D-pad down. Sends the D-pad button itself.", "assumed · direct-pad · pad_left → D-pad left. Sends the D-pad button itself.", "assumed · direct-pad · pad_right → D-pad right. Sends the D-pad button itself."]},
+  {"id": "S8", "context": "parachute", "where": "Parachute", "task": "Open the weapon wheel and the radio with the parachute open.", "note": "Whether they open, and which buttons do something then.", "group": "Rare or specialised", "evidence": ["assumed · scheme-projection · radio/next_radio → R1", "assumed · scheme-projection · radio/previous_radio → L1", "assumed · scheme-projection · radio/radio_power → Cross", "assumed · scheme-projection · radio/radio_episodes → Square", "assumed · scheme-projection · weapon_wheel/wheel_equip → Cross", "assumed · scheme-projection · weapon_wheel/wheel_pills → Square", "assumed · scheme-projection · weapon_wheel/wheel_adrenaline → Triangle", "assumed · scheme-projection · weapon_wheel/wheel_next_view → R1", "assumed · scheme-projection · weapon_wheel/wheel_drop → Circle", "assumed · scheme-projection · weapon_wheel/wheel_tray_left → D-pad left", "assumed · scheme-projection · weapon_wheel/wheel_tray_right → D-pad right", "assumed · scheme-projection · weapon_wheel/wheel_variant_up → D-pad up", "assumed · scheme-projection · weapon_wheel/wheel_variant_down → D-pad down", "unknown · unobserved · 7 unmapped."]},
+  {"id": "S7", "context": "minigame", "where": "Minigame", "task": "Name the activity. Record controls only for its visible prompts, including cancel and exit.", "note": "For hotwiring, check both left axes, the held right stick and middle-click to center it. Record other activities separately.", "group": "Rare or specialised", "evidence": ["owner_reported · owner-play · 2026-12-26, 01.002.001. Hotwiring needs both sticks. The new F4 mode has not been tested in the game.", "assumed · menu-convention · pause → Options", "researched · research-hotwire · minigame_up → LeftStickUp. The owner needed both sticks for hotwiring on 01.002.001. Check this direction in the game.", "researched · research-hotwire · minigame_left → LeftStickLeft. The owner needed both sticks for hotwiring on 01.002.001. Check this direction in the game.", "researched · research-hotwire · minigame_down → LeftStickDown. The owner needed both sticks for hotwiring on 01.002.001. Check this direction in the game.", "researched · research-hotwire · minigame_right → LeftStickRight. The owner needed both sticks for hotwiring on 01.002.001. Check this direction in the game.", "assumed · menu-convention · minigame_confirm → Cross", "assumed · menu-convention · minigame_exit → Circle", "unknown · unobserved · 14 unmapped."]}
+]
+</script>
+<script>
+(() => {
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const checks = JSON.parse($("checks").textContent);
+    const fields = {control:"Button / stick", tap:"Tap", holdRelease:"Hold / release"};
+    const key = "kbm.controller-check.v1:" + location.pathname;
+    const group = $("group");
+    const defaults = $("version").defaultValue;
+    const maxLength = 400;
+    const signature = "kbm-controller-check";
+    const identity = row => row.id + "-" + row.context;
+    const status = row => Object.keys(fields).some(field => row[field].trim()) ? "notes" : "untested";
+    const body = document.querySelector("tbody");
+    const groups = new Map();
+    let draft, pending;
+    const element = (parent, tag, text, css) => {
+        const node = document.createElement(tag);
+        if (text) node.textContent = text;
+        if (css) node.className = css;
+        parent.appendChild(node);
+        return node;
+    };
+
+    function blank() {
+        const now = new Date();
+        const date = new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+        return {format:signature, schema:1, gameVersion:defaults, date, preset:"",
+            rows:checks.map(({id,context}) => ({id, context, control:"", tap:"", holdRelease:"", status:"untested"}))};
+    }
+
+    function validDate(value) {
+        const field = document.createElement("input");
+        field.type = "date";
+        field.value = value;
+        return typeof value === "string" && value.length === 10 && field.value === value;
+    }
+
+    function readSheet(data, local = false) {
+        const line = (s, max) => typeof s === "string" && s.length <= max && !/[\r\n]/.test(s);
+        if (data?.format !== signature || data.schema !== 1 || !line(data.gameVersion, 24) ||
+            !line(data.preset, 80) || !(validDate(data.date) || (local && data.date === "")) ||
+            (!local && !data.gameVersion.trim()) || !Array.isArray(data.rows) ||
+            data.rows.length !== checks.length) throw Error();
+        const byId = new Map(data.rows.map(row => [identity(row), row]));
+        const rows = checks.map(({id,context}) => {
+            const row = byId.get(identity({id,context}));
+            if (row?.id !== id || row.context !== context ||
+                !Object.keys(fields).every(k => typeof row[k] === "string" &&
+                    row[k].length <= maxLength && !row[k].includes("\r")) || row.status !== status(row)) throw Error();
+            return {id, context, control:row.control, tap:row.tap, holdRelease:row.holdRelease, status:row.status};
+        });
+        return {format:signature, schema:1, gameVersion:data.gameVersion, date:data.date, preset:data.preset, rows};
+    }
+
+    function problem(message = "") {
+        $("error").textContent = message;
+        $("error").hidden = !message;
+    }
+
+    function save() {
+        const data = JSON.stringify({sheet:draft, group:group.value});
+        try {
+            localStorage.setItem(key, data);
+            $("saved").textContent = "Saved in this browser";
+            $("saved").className = "";
+        } catch (_) {
+            $("saved").className = "warn";
+            $("saved").textContent = "Browser storage unavailable. Export JSON before leaving.";
+        }
+    }
+
+    function progress() {
+        const current = groups.get(group.value);
+        const count = current.filter(i => draft.rows[i].status === "notes").length;
+        const total = draft.rows.filter(row => row.status === "notes").length;
+        $("progress").textContent = count + " of " + current.length + " with notes · " + total + " across all groups";
+    }
+
+    function display() {
+        body.replaceChildren();
+        $("paper").textContent = group.value;
+        for (const i of groups.get(group.value)) {
+            const check = checks[i], row = draft.rows[i];
+            const tr = element(body, "tr");
+            tr.id = identity(row);
+            const name = element(tr, "th", check.id);
+            name.scope = "row";
+            element(name, "span", check.where, "place");
+            const state = element(name, "span");
+            const task = element(tr, "td", check.task);
+            element(task, "span", check.note, "note");
+            const details = element(task, "details");
+            element(details, "summary", "Evidence");
+            const list = element(details, "ul");
+            for (const note of check.evidence) element(list, "li", note);
+            const refresh = () => {
+                row.status = status(row);
+                state.textContent = row.status;
+                state.className = "state" + (row.status === "notes" ? " done" : "");
+            };
+            refresh();
+            for (const [field, label] of Object.entries(fields)) {
+                const cell = element(tr, "td");
+                const inputId = tr.id + "-" + field;
+                element(cell, "label", label).htmlFor = inputId;
+                const input = element(cell, "textarea");
+                input.id = inputId;
+                input.rows = 3;
+                input.autocomplete = "off";
+                input.setAttribute("aria-label", check.id + " " + check.where + " " + label);
+                input.maxLength = maxLength;
+                input.value = row[field];
+                const paper = element(cell, "span", row[field], "printed");
+                input.oninput = () => {
+                    row[field] = paper.textContent = input.value;
+                    refresh();
+                    progress();
+                    save();
+                };
+            }
+        }
+        progress();
+    }
+
+    function showSheet(sheet, selected) {
+        draft = sheet;
+        group.value = groups.has(selected) ? selected : "First pass";
+        for (const [id, field] of [["version","gameVersion"], ["date","date"], ["preset","preset"]]) {
+            const input = $(id);
+            input.value = draft[field];
+            input.nextElementSibling.textContent = input.value;
+            input.oninput = () => {
+                input.setCustomValidity("");
+                draft[field] = input.nextElementSibling.textContent = input.value;
+                save();
+            };
+        }
+        display();
+    }
+
+    checks.forEach((check, i) => {
+        const name = check.group === "First pass" ? check.group : check.group + " · " + check.where;
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(i);
+    });
+    for (const [name, list] of groups) group.add(new Option(name + " (" + list.length + ")", name));
+    group.onchange = () => { display(); save(); };
+    $("print").onclick = () => window.print();
+    $("export").onclick = () => {
+        $("version").setCustomValidity(draft.gameVersion.trim() ? "" : "Enter the game version.");
+        if (!$("version").reportValidity() || !$("date").reportValidity()) return;
+        problem();
+        const version = draft.gameVersion.replace(/[^0-9A-Za-z._-]/g, "_");
+        const blob = new Blob([JSON.stringify(draft, null, 2) + "\n"], {type:"application/json"});
+        const url = URL.createObjectURL(blob);
+        const link = element(document.body, "a");
+        link.href = url;
+        link.download = "controller-check-" + version + "-" + draft.date + ".json";
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+    };
+
+    function askToReplace(sheet, description) {
+        pending = sheet;
+        problem();
+        $("detail").textContent = description + " This replaces every group. Cancel to export your current notes first.";
+        $("confirm").showModal();
+    }
+    $("cancel").onclick = () => $("confirm").close();
+    $("replace").onclick = () => {
+        showSheet(pending);
+        save();
+        $("confirm").close();
+        window.scrollTo(0,0);
+    };
+    $("new").onclick = () => askToReplace(blank(), "Start a new sheet with today’s date?");
+    $("import").onclick = () => $("file").click();
+    $("file").onchange = async () => {
+        const file = $("file").files[0];
+        $("file").value = "";
+        if (!file) return;
+        try {
+            if (file.size > 2*1024*1024) throw Error();
+            const sheet = readSheet(JSON.parse(await file.text()));
+            const count = sheet.rows.filter(row => row.status === "notes").length;
+            askToReplace(sheet, "Load " + sheet.gameVersion + " from " + sheet.date + " with " + count + " rows of notes?");
+        } catch (_) {
+            problem("Choose a complete controller worksheet JSON file of 2 MiB or less. Your draft is unchanged.");
+        }
+    };
+
+    let restored, raw;
+    try {
+        raw = localStorage.getItem(key);
+        if (raw) {
+            const local = JSON.parse(raw);
+            restored = {sheet:readSheet(local.sheet, true), group:local.group};
+        }
+    } catch (_) {
+        if (raw) problem("Could not read the previous draft. Import an exported JSON file to recover your notes.");
+    }
+    showSheet(restored?.sheet || blank(), restored?.group);
+    if ($("error").hidden) save();
+})();
+</script>
+</body>
+</html>

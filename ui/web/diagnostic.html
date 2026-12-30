@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Copyright (C) 2026 fyrlin
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>VInput · USB diagnostics</title>
+  <link rel="stylesheet" href="diagnostic.css">
+  <script defer src="diagnostic.js"></script>
+  <script defer src="diagnostic-page.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <svg viewBox="0 0 42 36" aria-hidden="true">
+        <path d="M7 25l12 7q2 1 4 0l12-7M8 20l11 6q2 1 4 0l11-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M3 13Q1 12 3 10L19 2Q21 1 23 2L39 10Q41 12 39 13L23 22Q21 23 19 22Z" fill="currentColor"/>
+        <path d="M12 12l8-5 3 1-4 3 9-1 3 2-9 1 1 4-4-1v-3l-4 1Z" fill="#1b2a41"/>
+      </svg>
+      <strong>VInput</strong>
+      <h1>USB diagnostics</h1>
+      <button id="open">Open JSONL</button><input id="file" type="file" hidden>
+      <button id="live" hidden>Return to live</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to inspect a diagnostic log.</noscript>
+    <section class="summary" aria-label="Session">
+      <div>
+        <span id="source" role="status">Offline</span>
+        <span id="mode"></span>
+        <h2 id="system">No recording loaded</h2>
+        <p id="subtitle">Open a diagnostic JSONL file or use the private link printed by diag_view.py.</p>
+      </div>
+      <div class="counts">
+        <div>Devices<b id="count">0</b></div>
+        <div>Reading<b id="active">0</b></div>
+        <div>Lost reports<b id="lost">0</b></div>
+      </div>
+    </section>
+    <section id="controls" aria-label="Recording playback" hidden>
+      <div class="bar">
+        <button id="play">Play</button>
+        <button id="prev" aria-label="Previous event">‹</button>
+        <button id="next" aria-label="Next event">›</button>
+        <input id="seek" type="range" min="0" max="0" value="0" aria-label="Recording event">
+        <output id="event" for="seek"></output>
+      </div>
+    </section>
+    <p id="problem" role="alert" hidden></p>
+    <div class="legend"><span>Input is visible. Avoid typing passwords.</span><span id="clock"></span></div>
+    <section id="devices" aria-label="USB devices"></section>
+    <aside id="errors" hidden><h2>Reported errors</h2><ol></ol></aside>
+    <p id="hint" hidden>Motion and wheel are totals since acquisition. Positive Y moves toward you. Positive wheel moves away.</p>
+  </main>
+  <template id="card">
+    <article>
+      <div class="bar">
+        <h3></h3><span class="id"></span><strong class="status"></strong>
+      </div>
+      <p class="path"></p>
+      <div class="metrics">
+        <div>Report rate<b class="rate"></b></div>
+        <div>Reports<b class="reports"></b></div>
+        <div>Lost<b class="loss"></b></div>
+        <div>Longest gap<b class="gap"></b></div>
+      </div>
+      <div class="input">
+        <section><h4>Keys down</h4><div class="keys"></div></section>
+        <section><h4>Mouse buttons</h4><div class="buttons"></div></section>
+        <div class="motion">
+          <div>X <b></b></div><div>Y <b></b></div><div>Wheel <b></b></div>
+        </div>
+        <p class="health"></p>
+      </div>
+      <details>
+        <summary></summary>
+        <div class="table">
+          <table>
+            <thead><tr><th>IF</th><th>Endpoint</th><th>Type</th><th>Report</th><th>Packet</th><th>Interval</th><th>Format</th><th>Driver at listing</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+  </template>
+</body>
+</html>

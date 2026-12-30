@@ -1,0 +1,11 @@
+{
+  "note": "The start request still gets its one result, after the reply to the cancel request.",
+  "file": "default",
+  "exchange": [
+    {"request": {"api": 2, "id": 9, "op": "capture_start", "revision": 0}},
+    {"reply": {"id": 9, "ok": true, "waiting": true}},
+    {"request": {"api": 2, "id": 10, "op": "capture_cancel", "capture": 9}},
+    {"reply": {"id": 10, "ok": true, "cancelled": true}},
+    {"reply": {"id": 9, "ok": true, "waiting": false, "result": "cancelled"}}
+  ]
+}

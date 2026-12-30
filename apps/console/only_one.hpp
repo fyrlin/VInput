@@ -1,0 +1,20 @@
+// Copyright (C) 2026 fyrlin
+// SPDX-License-Identifier: GPL-3.0-or-later
+#pragma once
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+
+namespace kbm::diag {
+// Two of our programs at once would take devices from each other. The port only serves as a
+// mark that goes away with the program: nothing listens on it, and it cannot be reached from outside.
+inline bool only_one() {
+    const int s = socket(AF_INET, SOCK_STREAM, 0);
+    if (s < 0) return false;
+    sockaddr_in a{};
+    a.sin_family = AF_INET;
+    a.sin_port = htons(48653);
+    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    return bind(s, reinterpret_cast<const sockaddr*>(&a), sizeof a) == 0;  // stays open
+}
+}  // namespace kbm::diag

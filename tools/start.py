@@ -45,9 +45,11 @@ def main():
         sys.exit(__doc__.strip())
     if sys.version_info < (3, 10):
         sys.exit("This needs Python 3.10 or newer: https://www.python.org/downloads/")
-    program = HERE / "vinput.elf"
-    if not program.is_file():
-        sys.exit("vinput.elf is missing. Unpack the whole archive, and leave the files where they are.")
+    # The version is in the name. Unpacked over an older one, both are there: the newer counts.
+    found = {tuple(map(int, m[1].split("."))): p for p in HERE.glob("vinput-*.elf") if (m := re.fullmatch(r"vinput-(\d+(?:\.\d+)*)\.elf", p.name))}
+    if not found:
+        sys.exit("vinput-VERSION.elf is missing. Unpack the whole archive, and leave the files where they are.")
+    program = found[max(found)]
     host = address(sys.argv)
     logs = HERE / "logs"
     logs.mkdir(exist_ok=True)

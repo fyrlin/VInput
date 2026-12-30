@@ -35,7 +35,8 @@ class Start(unittest.TestCase):
         for name in ("diag_view.py", "prompt_keys.py"):
             shutil.copy(ROOT / "tools" / name, self.root / "tools")
         shutil.copytree(ROOT / "ui/web", self.root / "ui/web")
-        (self.root / "vinput.elf").write_bytes(ELF)
+        (self.root / "vinput-1.0.10.elf").write_bytes(ELF)
+        (self.root / "vinput-1.0.9.elf").write_bytes(b"an older one, unpacked before")
         self.env = dict(os.environ, HOME=self.tmp.name, XDG_CONFIG_HOME=self.tmp.name, BROWSER="true")
 
     @contextmanager
@@ -107,8 +108,9 @@ class Start(unittest.TestCase):
         self.assertEqual(out.returncode, 1)
         self.assertIn(b"does not answer", out.stderr)
         self.assertNotIn(b"Traceback", out.stderr)
-        (self.root / "vinput.elf").unlink()
-        self.assertIn(b"vinput.elf is missing", self.refused(HOST).stderr)
+        for old in self.root.glob("vinput-*.elf"):
+            old.unlink()
+        self.assertIn(b"vinput-VERSION.elf is missing", self.refused(HOST).stderr)
 
     def test_carried_prompts_that_did_not_start(self):
         said = []

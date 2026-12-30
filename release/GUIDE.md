@@ -24,7 +24,7 @@ Play offline, in single player only.
 2. If you use other mods, load them first and VInput last.
 3. Load VInput in **one** of these two ways:
 
-**Without a PC:** load `vinput.elf` with your payload manager, as you load any other ELF.
+**Without a PC:** load the file `vinput-….elf` with your payload manager, as you load any other ELF. The number in its name is the version.
 
 **With the web page:** open a terminal in this folder on your PC and run
 

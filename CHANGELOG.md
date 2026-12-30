@@ -2,7 +2,7 @@
 
 ## 1.0.3
 
-- **Changed:** the mod is now called VInput, before KeyGlyph: on the TV, on the web page, in the guide, in the names of the files (`vinput.elf`) and as the title of its tab in Settings. Keys and sensitivity saved on the PS5 stay. The pack of key pictures keeps its name. Ran on a console on 2026-12-30, started with `start.py`.
+- **Changed:** the mod is now called VInput, before KeyGlyph: on the TV, on the web page, in the guide, in the names of the files (`vinput-1.0.3.elf`, with the version) and as the title of its tab in Settings. Keys and sensitivity saved on the PS5 stay. The pack of key pictures keeps its name. Ran on a console on 2026-12-30, started with `start.py` and with a payload manager.
 
 ## 1.0.2
 

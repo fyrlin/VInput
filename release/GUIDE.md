@@ -11,10 +11,12 @@ Keyboard and mouse for GTA VI on a jailbroken PS5.
 
 ## What you need
 
-- GTA VI **01.002.001**. Other versions are not supported.
-- A jailbroken PS5 with an ELF loader on port 9021. Tested on one PS5 Slim with firmware 14.40.
+- GTA VI **01.002.001**.
+- A jailbroken PS5 on firmware **14.40**, with an ELF loader on port 9021.
 - A USB keyboard and a USB mouse, plugged into the PS5.
 - For the web page: a PC in the same network with [Python](https://www.python.org/downloads/) 3.10 or newer.
+
+**Only tested on firmware 14.40 with GTA VI 01.002.001**, on one PS5 Slim. Other firmware and game versions are currently not guaranteed to work.
 
 Play offline, in single player only.
 

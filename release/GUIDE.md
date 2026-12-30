@@ -158,10 +158,10 @@ VInput always comes last. For example:
 
 1. Leonida Enhanced Edition
 2. The game, and load your save
-3. OpenLeonidaMenu
+3. Vexx Mod Menu or OpenLeonidaMenu, one of the two
 4. VInput
 
-- **OpenLeonidaMenu** does not start after VInput. Press F10, load the menu, then load VInput again.
+- **These menus** do not start after VInput. Press F10, load the menu, then load VInput again.
 - **Another mouse mod** cannot run at the same time.
 
 ## If something is wrong

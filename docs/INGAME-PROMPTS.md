@@ -361,4 +361,6 @@ Since `play-native-40`. **Ran on the console on 2026-12-28 with OpenLeonidaMenu 
 - Neither mod uses these places, nor the places of our tab. Leonida changes the same functions of Settings, at other addresses.
 - If the pictures are refused, the tab starts without them (`tab_only` in the log).
 
+**Vexx Mod Menu 1.0.1** (`41f57da`, source read on 2026-12-30, nothing run or copied) is built on OpenLeonidaMenu. For 01.002.001 it shares only the slot `0x0A2CAFF0` with us, checks it with the same `isExpectedIn`, and calls whoever was there before. None of its places lie in ours. The owner lists it as compatible; no log here names it.
+
 **Still open:** OpenLeonidaMenu refuses to start after us, as our code lies in the game. Memory of our own would solve that.

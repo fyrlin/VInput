@@ -2,6 +2,8 @@
 
 An offline, single-player mod for GTA VI 01.002.001 on a jailbroken PS5, in C++20. **To play, read the [guide](release/GUIDE.md).** The mouse turns the camera [1:1](docs/NATIVE-AIM.md), the game [shows your keys](docs/INGAME-PROMPTS.md), and there is a [tab in its Settings](docs/INGAME-SETTINGS.md) and a web page. [How a release is made](docs/RELEASE.md).
 
+**Works with** [Leonida Enhanced Edition](https://github.com/lowbit/leonida-enhanced-edition), [Vexx Mod Menu](https://github.com/XyraL/XS-GTA6-PS5) and [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu). **Load VInput last**, after all other mods.
+
 The input core also runs and is tested on a PC. No game files, console firmware, exploits or proprietary game assets are included.
 
 ## Open on CachyOS

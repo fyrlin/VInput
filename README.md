@@ -8,8 +8,6 @@ An offline, single-player mod for GTA VI 01.002.001 on a jailbroken PS5, in C++2
 
 **Works with** [Leonida Enhanced Edition](https://github.com/lowbit/leonida-enhanced-edition), [Vexx Mod Menu](https://github.com/XyraL/XS-GTA6-PS5) and [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu). **Load VInput last**, after all other mods.
 
-VInput is free. If you like it, you can [support fyrlin on Ko-fi](https://ko-fi.com/fyrlin).
-
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/open.jpg" alt="F opens the back of a truck"></td>
@@ -26,6 +24,10 @@ VInput is free. If you like it, you can [support fyrlin on Ko-fi](https://ko-fi.
 </table>
 
 The input core also runs and is tested on a PC. No game files, console firmware, exploits or proprietary game assets are included.
+
+## Support the mod
+
+VInput is free. If you like it, you can **[support fyrlin on Ko-fi](https://ko-fi.com/fyrlin)**.
 
 ## Open on CachyOS
 

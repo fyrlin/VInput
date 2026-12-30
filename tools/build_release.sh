@@ -20,7 +20,7 @@ KBM_PROMPTS_ELF=$work/prompts/kbm_prompt_keys.elf tools/build_pad_test.sh "$sdk"
 into=$out/$name
 mkdir -p "$into/tools" "$into/ui/web"
 cp "$work/elf/vinput.elf" "$into/vinput-$version.elf"
-cp LICENSE release/GUIDE.md release/CREDITS.md release/page.png tools/start.py "$into"
+cp LICENSE release/GUIDE.md release/CREDITS.md release/page.png release/tab.jpg release/weapon-wheel.jpg tools/start.py "$into"
 cp tools/diag_view.py tools/prompt_keys.py "$into/tools"
 python3 -I -c 'import re,sys; s=open("tools/diag_view.py").read(); print(*sorted(set(re.findall(r"\"([\w-]+\.(?:html|css|js))\"", s))), sep="\n")' | while read -r f; do cp "ui/web/$f" "$into/ui/web"; done
 git archive --format=zip --prefix="$name-source/" -o "$out/$name-source.zip" HEAD

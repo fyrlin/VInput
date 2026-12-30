@@ -1,10 +1,27 @@
 # VInput: keyboard and mouse for GTA VI on PS5
 
+![Keyboard keys and a mouse](docs/screenshots/banner.png)
+
 An offline, single-player mod for GTA VI 01.002.001 on a jailbroken PS5, in C++20. **To play, read the [guide](release/GUIDE.md).** The mouse turns the camera [1:1](docs/NATIVE-AIM.md), the game [shows your keys](docs/INGAME-PROMPTS.md), and there is a [tab in its Settings](docs/INGAME-SETTINGS.md) and a web page. [How a release is made](docs/RELEASE.md).
 
 **Only tested on firmware 14.40 with GTA VI 01.002.001**, on one PS5 Slim. Other firmware and game versions are currently not guaranteed to work.
 
 **Works with** [Leonida Enhanced Edition](https://github.com/lowbit/leonida-enhanced-edition), [Vexx Mod Menu](https://github.com/XyraL/XS-GTA6-PS5) and [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu). **Load VInput last**, after all other mods.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/open.jpg" alt="F opens the back of a truck"></td>
+    <td width="50%"><img src="release/tab.jpg" alt="The VInput tab in the game's Settings"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="release/weapon-wheel.jpg" alt="The weapon wheel with keyboard keys"></td>
+    <td width="50%"><img src="docs/screenshots/smash-window.jpg" alt="R smashes a car window"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/hotwire.jpg" alt="Hotwiring a car with W A S D and the mouse"></td>
+    <td width="50%"><img src="docs/screenshots/pause-menu.jpg" alt="The pause menu with keyboard and mouse keys"></td>
+  </tr>
+</table>
 
 The input core also runs and is tested on a PC. No game files, console firmware, exploits or proprietary game assets are included.
 
@@ -88,4 +105,4 @@ Copyright (C) 2026 fyrlin
 
 All our own files may also be used on their own under any later version, as their headers say. It comes with ABSOLUTELY NO WARRANTY. See [LICENSE](LICENSE).
 
-That includes the original artwork in `assets/` and the KeyGlyph pack. [docs/UPSTREAM.md](docs/UPSTREAM.md) records what was taken from others and what may be added.
+That includes the original artwork in `assets/` and the KeyGlyph pack. It does not include what the screenshots show of Grand Theft Auto VI, which belongs to Rockstar Games. [docs/UPSTREAM.md](docs/UPSTREAM.md) records what was taken from others and what may be added.

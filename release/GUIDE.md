@@ -63,6 +63,8 @@ You can change all of these except F1 to F6 and F10.
 
 ### Weapon wheel, with Tab held
 
+![The weapon wheel with keyboard keys](weapon-wheel.jpg)
+
 | Key | |
 |---|---|
 | Mouse | Choose |
@@ -147,6 +149,8 @@ VInput notices by itself what you are doing. If it is ever wrong, choose the key
 ## Change keys and sensitivity
 
 **In the game:** Settings > **VInput**. Choose a section and an action, then press Enter on a key to replace it or Backspace to remove it. An action can have up to four keys.
+
+![The VInput tab in the game's Settings](tab.jpg)
 
 **On the web page:** click a key on the keyboard, or find an action in the list. The two sliders at the top set the mouse, one for normal and one for aiming.
 
